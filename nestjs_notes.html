@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NestJS — Study Notes</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 8px;
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --surface-3: #252d3a;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --bg-accent: rgba(56,139,253,0.10);
+  --border-accent: rgba(56,139,253,0.30);
+  --text-accent: #79c0ff;
+  --bg-success: rgba(46,160,67,0.10);
+  --border-success: rgba(46,160,67,0.30);
+  --text-success: #7ee787;
+  --bg-warning: rgba(187,128,9,0.10);
+  --border-warning: rgba(187,128,9,0.30);
+  --text-warning: #e3b341;
+  --bg-danger: rgba(248,81,73,0.12);
+  --border-danger: rgba(248,81,73,0.30);
+  --text-danger: #ff7b72;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
+body { padding: 1rem 1.25rem 3rem; max-width: 900px; margin: 0 auto; }
+.home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); text-decoration: none; margin-bottom: 1.1rem; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface-1); transition: color 0.15s, border-color 0.15s; }
+.home-link:hover { color: var(--text-accent); border-color: var(--border-accent); }
+</style>
+</head>
+<body>
+<a class="home-link" href="index.html">← Home</a>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary)}
+.wrap{padding:0.5rem 0 2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;position:sticky;top:0;background:var(--surface-0);padding:0.5rem 0;z-index:10;border-bottom:0.5px solid var(--border)}
+.tab{padding:6px 13px;border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer;font-size:12.5px;color:var(--text-secondary);background:var(--surface-1)}
+.tab:hover{background:var(--surface-2);color:var(--text-primary)}
+.tab.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.panel{display:none}.panel.active{display:block;padding-top:0.75rem}
+h3{font-size:14px;font-weight:500;margin:1.1rem 0 0.35rem;color:var(--text-primary)}
+p,li{font-size:13px;line-height:1.7;color:var(--text-secondary)}
+ul{padding-left:1.1rem;margin-bottom:0.6rem}
+li{margin-bottom:2px}
+pre{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;margin:0.6rem 0 1rem}
+code{font-family:var(--font-mono);font-size:12px;color:var(--text-primary)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0.7rem 0}
+.box{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:0.75rem 0.9rem}
+.box h4{font-size:12.5px;font-weight:500;margin-bottom:6px;color:var(--text-primary)}
+.box p,.box li{font-size:12px}
+.tip{background:var(--bg-success);border:0.5px solid var(--border-success);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-success)}
+.info{background:var(--bg-accent);border:0.5px solid var(--border-accent);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-accent)}
+.warn{background:var(--bg-warning);border:0.5px solid var(--border-warning);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-warning)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0.7rem 0 1rem}
+th{text-align:left;padding:6px 10px;background:var(--surface-1);font-weight:500;border-bottom:0.5px solid var(--border-strong);color:var(--text-primary)}
+td{padding:6px 10px;border-bottom:0.5px solid var(--border);color:var(--text-secondary);vertical-align:top}
+.qnum{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;margin-right:6px;background:var(--bg-danger);color:var(--text-danger);border:0.5px solid var(--border-danger)}
+.ic{font-family:var(--font-mono);font-size:11.5px;background:var(--surface-1);border:0.5px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text-primary)}
+.sec{margin-bottom:1.1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0.7rem 0}
+</style>
+
+<div class="wrap">
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:1rem">NestJS practice doc — all topics covered, explained assuming you know JavaScript.</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('intro')">1. What is NestJS</button>
+  <button class="tab" onclick="show('setup')">2. Setup & CLI</button>
+  <button class="tab" onclick="show('components')">3. Core Components</button>
+  <button class="tab" onclick="show('controllers')">4. Controllers</button>
+  <button class="tab" onclick="show('decorators')">5. Decorators</button>
+  <button class="tab" onclick="show('pipes')">6. Pipes</button>
+  <button class="tab" onclick="show('guards')">7. Guards</button>
+  <button class="tab" onclick="show('di')">8. DI & Async</button>
+  <button class="tab" onclick="show('cheat')">Cheatsheet</button>
+</div>
+
+<!-- TAB 1: What is NestJS -->
+<div id="intro" class="panel active">
+<div class="sec">
+<p><span class="qnum">Q1</span> What is NestJS?</p>
+<p>NestJS is a framework for building <strong>efficient, scalable Node.js server-side applications</strong>. It is built with TypeScript (but also supports plain JS), and is heavily inspired by <strong>Angular</strong> — bringing concepts like modules, decorators, and dependency injection to the backend.</p>
+<div class="info">Simple analogy: if Express.js is like raw JavaScript for the backend (powerful but unstructured), NestJS is like having a full framework with rules, patterns, and conventions — similar to how Angular structures the frontend.</div>
+</div>
+
+<div class="sec">
+<h3>Quick facts</h3>
+<table>
+<tr><th>Topic</th><th>Answer</th></tr>
+<tr><td>Who built it</td><td>Kamil Myśliwiec (Polish software engineer)</td></tr>
+<tr><td>Why built</td><td>Node.js lacked consistent structure; NestJS brings Angular-style architecture to backend</td></tr>
+<tr><td>First released</td><td>October 5, 2016</td></tr>
+<tr><td>Built on top of</td><td>Node.js + TypeScript + Express (by default)</td></tr>
+<tr><td>Language support</td><td>TypeScript (primary), JavaScript (also works)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>NestJS vs Angular — what's the difference?</h3>
+<div class="vs">
+<div class="box">
+<h4>Angular</h4>
+<ul>
+<li>Frontend framework</li>
+<li>Runs in the browser</li>
+<li>Builds client-side UI (what the user sees)</li>
+<li>Components, modules, services for the UI</li>
+</ul>
+</div>
+<div class="box">
+<h4>NestJS</h4>
+<ul>
+<li>Backend framework</li>
+<li>Runs on Node.js server</li>
+<li>Handles HTTP requests, database, business logic</li>
+<li>Same concepts (modules, services) but for the server</li>
+</ul>
+</div>
+</div>
+<div class="tip">They share the same vocabulary (modules, decorators, dependency injection) but Angular is what the user sees; NestJS is what runs on the server.</div>
+</div>
+
+<div class="sec">
+<h3>Can you use Python/Ruby with NestJS?</h3>
+<p>Not directly — NestJS runs on Node.js which only executes JavaScript. But you can build separate services in Python/Ruby and have them <strong>communicate with your NestJS app via HTTP or gRPC</strong>. This is the microservices pattern.</p>
+</div>
+</div>
+
+<!-- TAB 2: Setup -->
+<div id="setup" class="panel">
+<div class="sec">
+<p><span class="qnum">Q2</span> How to install and set up a NestJS project</p>
+</div>
+
+<div class="sec">
+<h3>Step 1 — Install the CLI globally</h3>
+<pre><code>npm i -g @nestjs/cli
+# This gives you the 'nest' command everywhere on your machine</code></pre>
+</div>
+
+<div class="sec">
+<h3>Step 2 — Create a new project</h3>
+<pre><code>nest new project-name
+# Creates a full project with all boilerplate files</code></pre>
+</div>
+
+<div class="sec">
+<h3>Step 3 — Generate a resource (most useful command)</h3>
+<pre><code>nest g resource users
+# Generates everything needed for CRUD in one command:</code></pre>
+<table>
+<tr><th>File generated</th><th>Purpose</th></tr>
+<tr><td><span class="ic">users.controller.ts</span></td><td>Handles HTTP requests (GET, POST, PUT, DELETE)</td></tr>
+<tr><td><span class="ic">users.service.ts</span></td><td>Business logic (talks to database)</td></tr>
+<tr><td><span class="ic">users.module.ts</span></td><td>Groups controller + service together</td></tr>
+<tr><td><span class="ic">create-user.dto.ts</span></td><td>Shape of data when creating a user</td></tr>
+<tr><td><span class="ic">update-user.dto.ts</span></td><td>Shape of data when updating a user</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>Other useful generate commands</h3>
+<pre><code>nest generate module users     # just the module
+nest generate service users    # just the service
+nest generate controller users # just the controller
+
+# Short form:
+nest g module users
+nest g service users
+nest g controller users</code></pre>
+</div>
+
+<div class="info">Think of <span class="ic">nest g resource users</span> as the shortcut that does all of the above at once. Use it for any new entity (posts, products, orders, etc.).</div>
+</div>
+
+<!-- TAB 3: Core Components -->
+<div id="components" class="panel">
+<div class="sec">
+<p><span class="qnum">Q3</span> What are the main components of a NestJS application?</p>
+<p>Every NestJS app is built from 3 main building blocks that work together:</p>
+</div>
+
+<div class="grid3">
+<div class="box">
+<h4>📦 Module</h4>
+<p>Groups related controllers and services together. Every app has at least one root module (<span class="ic">AppModule</span>). Think of it as a feature folder.</p>
+</div>
+<div class="box">
+<h4>🎮 Controller</h4>
+<p>Receives HTTP requests and sends responses. Like a traffic cop — routes requests to the right service.</p>
+</div>
+<div class="box">
+<h4>⚙️ Service</h4>
+<p>Contains the actual business logic. Talks to the database. Injected into controllers. Can be reused across modules.</p>
+</div>
+</div>
+
+<div class="sec">
+<h3>How they connect — the flow of a request</h3>
+<pre><code>HTTP Request
+    ↓
+Controller   ← receives request, validates input
+    ↓
+Service      ← runs business logic, talks to DB
+    ↓
+Controller   ← gets result back from service
+    ↓
+HTTP Response → sent back to client</code></pre>
+</div>
+
+<div class="sec">
+<h3>Module example</h3>
+<pre><code>// users.module.ts
+import { Module } from '@nestjs/common';
+import { UsersController } from './users.controller';
+import { UsersService } from './users.service';
+
+@Module({
+  controllers: [UsersController],  // ← register controller
+  providers: [UsersService],       // ← register service
+})
+export class UsersModule {}</code></pre>
+<div class="tip">The module is like a registration list — it tells NestJS "these are the controllers and services that belong together."</div>
+</div>
+</div>
+
+<!-- TAB 4: Controllers -->
+<div id="controllers" class="panel">
+<div class="sec">
+<p><span class="qnum">Q4</span> How to declare a controller and handle routes</p>
+<p>A controller is a class decorated with <span class="ic">@Controller()</span>. Methods inside it are decorated with HTTP method decorators like <span class="ic">@Get()</span>, <span class="ic">@Post()</span>, etc.</p>
+</div>
+
+<div class="sec">
+<h3>Basic controller</h3>
+<pre><code>import { Controller, Get } from '@nestjs/common';
+
+@Controller('example')   // ← all routes in this class start with /example
+class ExampleController {
+
+  @Get()                 // ← handles GET /example
+  getHello(): string {
+    return 'Hello world!';
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>Full CRUD controller</h3>
+<pre><code>import { Controller, Get, Post, Patch, Delete, Param, Body } from '@nestjs/common';
+
+@Controller('cats')
+export class CatsController {
+
+  @Get()                        // GET /cats
+  findAll(): string {
+    return 'Returns all cats';
+  }
+
+  @Get(':id')                   // GET /cats/42
+  findOne(@Param('id') id: number): string {
+    return `Returns cat #${id}`;
+  }
+
+  @Post()                       // POST /cats
+  create(@Body() body: any): string {
+    return `Created cat with body: ${JSON.stringify(body)}`;
+  }
+
+  @Patch(':id')                 // PATCH /cats/42
+  update(@Param('id') id: number, @Body() body: any): string {
+    return `Updated cat #${id}`;
+  }
+
+  @Delete(':id')                // DELETE /cats/42
+  remove(@Param('id') id: number): string {
+    return `Deleted cat #${id}`;
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>Route parameter decorators</h3>
+<table>
+<tr><th>Decorator</th><th>What it extracts</th><th>Example</th></tr>
+<tr><td><span class="ic">@Param('id')</span></td><td>URL segment: <span class="ic">/cats/42</span></td><td><span class="ic">id = 42</span></td></tr>
+<tr><td><span class="ic">@Body()</span></td><td>Request body (JSON)</td><td>POST data from client</td></tr>
+<tr><td><span class="ic">@Query('name')</span></td><td>Query string: <span class="ic">/cats?name=Tom</span></td><td><span class="ic">name = 'Tom'</span></td></tr>
+<tr><td><span class="ic">@Req()</span></td><td>Full request object</td><td>Headers, cookies, etc.</td></tr>
+<tr><td><span class="ic">@Res()</span></td><td>Full response object</td><td>Manual response control</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>@Body() in detail</h3>
+<pre><code>// Client sends this JSON in the request body:
+// { "name": "Tom", "age": 3 }
+
+@Post()
+create(@Body() createCatDto: CreateCatDto) {
+  // createCatDto = { name: 'Tom', age: 3 }
+  return this.catsService.create(createCatDto);
+  // @Body() auto-parses the JSON for you
+}</code></pre>
+<div class="info"><span class="ic">@Body()</span> is like reading <span class="ic">req.body</span> in Express — but NestJS injects it directly as a parameter so you don't need to write <span class="ic">req.body</span> yourself.</div>
+</div>
+</div>
+
+<!-- TAB 5: Decorators -->
+<div id="decorators" class="panel">
+<div class="sec">
+<p><span class="qnum">Q5</span> What are decorators and how are they used in NestJS?</p>
+<p>Decorators are special functions prefixed with <span class="ic">@</span> that attach metadata or behaviour to classes, methods, or parameters. They're a TypeScript feature that NestJS uses heavily.</p>
+<div class="info">Think of decorators like labels/tags. <span class="ic">@Controller('cats')</span> labels a class as "this handles /cats routes". NestJS reads these labels at startup and wires everything together.</div>
+</div>
+
+<div class="sec">
+<h3>4 types of decorators</h3>
+<table>
+<tr><th>Type</th><th>Examples</th><th>Applied to</th></tr>
+<tr><td><strong>Class decorators</strong></td><td><span class="ic">@Controller()</span> <span class="ic">@Module()</span> <span class="ic">@Injectable()</span></td><td>The class itself</td></tr>
+<tr><td><strong>Method decorators</strong></td><td><span class="ic">@Get()</span> <span class="ic">@Post()</span> <span class="ic">@Put()</span> <span class="ic">@Patch()</span> <span class="ic">@Delete()</span></td><td>Methods inside a controller</td></tr>
+<tr><td><strong>Parameter decorators</strong></td><td><span class="ic">@Param()</span> <span class="ic">@Body()</span> <span class="ic">@Query()</span> <span class="ic">@Req()</span> <span class="ic">@Res()</span></td><td>Parameters of route handler methods</td></tr>
+<tr><td><strong>Property decorators</strong></td><td><span class="ic">@Inject()</span></td><td>Properties inside classes</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>All decorators in one example</h3>
+<pre><code>@Controller('cats')          // ← class decorator: this class = /cats routes
+export class CatsController {
+
+  @Get(':id')                // ← method decorator: handle GET /cats/:id
+  findOne(
+    @Param('id') id: number, // ← param decorator: extract :id from URL
+    @Body() body: any        // ← param decorator: extract request body
+  ) {
+    return `cat #${id}`;
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>HTTP method decorators</h3>
+<pre><code>@Get()       // GET    /route     — read data
+@Post()      // POST   /route     — create data
+@Put()       // PUT    /route     — replace data entirely
+@Patch()     // PATCH  /route/:id — update partially
+@Delete()    // DELETE /route/:id — delete data</code></pre>
+</div>
+</div>
+
+<!-- TAB 6: Pipes -->
+<div id="pipes" class="panel">
+<div class="sec">
+<p><span class="qnum">Q6</span> What are pipes in NestJS?</p>
+<p>A pipe sits between the incoming request and the route handler. It can <strong>validate</strong> or <strong>transform</strong> the data before it reaches your method. If validation fails, it throws an exception and the handler never runs.</p>
+<div class="info">Analogy: a pipe is like a bouncer at a club. Before your data gets into the route handler (the club), the bouncer checks it. Bad data gets rejected at the door.</div>
+</div>
+
+<div class="sec">
+<h3>Two uses of pipes</h3>
+<div class="vs">
+<div class="box">
+<h4>Validation</h4>
+<p>Check if incoming data is in the right format. If not, throw an exception. The handler never executes with bad data.</p>
+<p>Example: ensure a required field is not empty.</p>
+</div>
+<div class="box">
+<h4>Transformation</h4>
+<p>Convert data from one type to another automatically.</p>
+<p>Example: URL params are always strings — <span class="ic">ParseIntPipe</span> converts <span class="ic">"42"</span> → <span class="ic">42</span>.</p>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>Custom pipe example — ParseIntPipe</h3>
+<pre><code>import { PipeTransform, Injectable, ArgumentMetadata, BadRequestException } from '@nestjs/common';
+
+@Injectable()
+export class ParseIntPipe implements PipeTransform&lt;string, number&gt; {
+  transform(value: string, metadata: ArgumentMetadata): number {
+    const val = parseInt(value, 10);
+    if (isNaN(val)) {
+      throw new BadRequestException('Validation failed — not a number');
+    }
+    return val;  // ← transformed value passed to the handler
+  }
+}
+
+// Using the pipe:
+@Get()
+async findOne(@Query('id', ParseIntPipe) id: number) {
+  return this.usersService.findOne(id);
+  // id is guaranteed to be a number here
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>9 built-in pipes (memorize names)</h3>
+<table>
+<tr><th>Pipe</th><th>What it does</th></tr>
+<tr><td><span class="ic">ParseIntPipe</span></td><td>String → integer. Throws if not a valid int.</td></tr>
+<tr><td><span class="ic">ParseFloatPipe</span></td><td>String → float.</td></tr>
+<tr><td><span class="ic">ParseBoolPipe</span></td><td>String → boolean. Accepts <span class="ic">'true'</span> and <span class="ic">'false'</span>.</td></tr>
+<tr><td><span class="ic">ParseArrayPipe</span></td><td>Comma-separated string → array.</td></tr>
+<tr><td><span class="ic">ParseUUIDPipe</span></td><td>Validates string is a valid UUID.</td></tr>
+<tr><td><span class="ic">ParseEnumPipe</span></td><td>Validates string is a valid TypeScript enum value.</td></tr>
+<tr><td><span class="ic">ValidationPipe</span></td><td>Validates request body against a DTO class. Most commonly used.</td></tr>
+<tr><td><span class="ic">DefaultValuePipe</span></td><td>Provides a default value if input is undefined or null.</td></tr>
+<tr><td><span class="ic">ParseFilePipe</span></td><td>Handles file uploads / file data.</td></tr>
+</table>
+</div>
+</div>
+
+<!-- TAB 7: Guards -->
+<div id="guards" class="panel">
+<div class="sec">
+<p><span class="qnum">Q7</span> What are guards in NestJS?</p>
+<p>A guard decides <strong>whether a request is allowed to proceed</strong> to the route handler or not — based on conditions like: is the user logged in? does the user have the right role?</p>
+<div class="info">Analogy: A guard is a security checkpoint. Before your request reaches the route handler, the guard checks your credentials. No pass → request denied (403 Forbidden).</div>
+</div>
+
+<div class="sec">
+<h3>How a guard works</h3>
+<pre><code>import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
+
+@Injectable()
+export class AuthGuard implements CanActivate {
+
+  canActivate(context: ExecutionContext): boolean {
+    const request = context.switchToHttp().getRequest();
+
+    // Check if a valid token exists in the request headers:
+    const token = request.headers['authorization'];
+
+    if (!token) return false;  // ← request blocked (403)
+    // add your JWT verification here
+    return true;               // ← request allowed through
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>Applying a guard to a route</h3>
+<pre><code>import { UseGuards } from '@nestjs/common';
+
+@Controller('cats')
+export class CatsController {
+
+  @Get()
+  @UseGuards(AuthGuard)   // ← only logged-in users can access this
+  findAll() {
+    return this.catsService.findAll();
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>Guard vs Pipe — what's the difference?</h3>
+<table>
+<tr><th></th><th>Guard</th><th>Pipe</th></tr>
+<tr><td>Purpose</td><td>Should this request be allowed?</td><td>Is the input data valid/correct format?</td></tr>
+<tr><td>Result if fails</td><td>403 Forbidden — access denied</td><td>400 Bad Request — invalid data</td></tr>
+<tr><td>Common use</td><td>Auth, roles, permissions</td><td>Input validation, type conversion</td></tr>
+<tr><td>Interface</td><td><span class="ic">CanActivate</span></td><td><span class="ic">PipeTransform</span></td></tr>
+</table>
+</div>
+</div>
+
+<!-- TAB 8: DI & Async -->
+<div id="di" class="panel">
+<div class="sec">
+<p><span class="qnum">Q8</span> @Injectable() vs @Inject() — what's the difference?</p>
+</div>
+
+<div class="vs">
+<div class="box">
+<h4>@Injectable()</h4>
+<p>Marks a <strong>class</strong> as a provider — NestJS will manage creating and sharing its instance. Used on services.</p>
+<pre><code>@Injectable()
+export class CatsService {
+  findAll() {
+    return ['Tom', 'Jerry'];
+  }
+}</code></pre>
+<p>Tells NestJS: "I am injectable — you can inject me into other classes."</p>
+</div>
+<div class="box">
+<h4>@Inject()</h4>
+<p>Used <strong>inside a class constructor</strong> to inject a non-class provider (like a string token or config value). Rarely needed for normal services.</p>
+<pre><code>export class CatsController {
+  constructor(
+    @Inject('CatsService')
+    private catsService: CatsService
+  ) {}
+}</code></pre>
+<p>Tells NestJS: "inject this specific thing here."</p>
+</div>
+</div>
+<div class="tip">For regular class services, you don't need <span class="ic">@Inject()</span> — just type-hint in the constructor and TypeScript + NestJS figures it out automatically.</div>
+
+<div class="sec">
+<h3>Normal dependency injection (most common pattern)</h3>
+<pre><code>// Service:
+@Injectable()
+export class CatsService {
+  findAll() { return ['Tom', 'Jerry']; }
+}
+
+// Controller — inject the service via constructor:
+@Controller('cats')
+export class CatsController {
+  constructor(private catsService: CatsService) {}
+  //          ↑ TypeScript type hint is enough — no @Inject() needed
+
+  @Get()
+  findAll() {
+    return this.catsService.findAll();  // ← use the injected service
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<p><span class="qnum">Q9</span> Async operations in NestJS — async/await + Promises</p>
+<p>NestJS fully supports async/await. Any route handler or service method can be async — NestJS waits for the Promise to resolve before sending the response.</p>
+<pre><code>import { Injectable } from '@nestjs/common';
+
+@Injectable()
+export class AppService {
+
+  async getUsers(): Promise&lt;User[]&gt; {
+    // await pauses here until the DB query finishes
+    const users = await this.db.query('SELECT * FROM users');
+    return users;
+  }
+}
+
+// Controller:
+@Get()
+async findAll() {
+  return this.usersService.getUsers();
+  // NestJS auto-awaits this Promise and sends the result
+}</code></pre>
+<div class="info">NestJS also supports <strong>Observables</strong> (from RxJS) for streaming data. For single async operations, use <span class="ic">async/await</span>. For streams, use Observables.</div>
+</div>
+</div>
+
+<!-- TAB 9: Cheatsheet -->
+<div id="cheat" class="panel">
+<div class="sec">
+<h3>All topics — one-line answers</h3>
+<table>
+<tr><th>Topic</th><th>Key answer</th></tr>
+<tr><td>What is NestJS</td><td>Backend Node.js framework with TypeScript, inspired by Angular</td></tr>
+<tr><td>Who built it</td><td>Kamil Myśliwiec, first released Oct 5 2016</td></tr>
+<tr><td>Why built</td><td>To give Node.js a consistent, scalable structure like Angular</td></tr>
+<tr><td>Install</td><td><span class="ic">npm i -g @nestjs/cli</span> → <span class="ic">nest new project</span></td></tr>
+<tr><td>Generate CRUD</td><td><span class="ic">nest g resource users</span> — creates controller + service + module + DTOs</td></tr>
+<tr><td>Module</td><td>Groups controller + service; registers them with <span class="ic">@Module()</span></td></tr>
+<tr><td>Controller</td><td>Handles HTTP routes; uses <span class="ic">@Controller()</span> + <span class="ic">@Get()/@Post()</span> etc.</td></tr>
+<tr><td>Service</td><td>Business logic layer; marked <span class="ic">@Injectable()</span>, injected into controllers</td></tr>
+<tr><td>@Param()</td><td>Extracts URL segment: <span class="ic">@Get(':id') findOne(@Param('id') id)</span></td></tr>
+<tr><td>@Body()</td><td>Extracts JSON request body in POST/PATCH handlers</td></tr>
+<tr><td>Pipes</td><td>Validate or transform input before it reaches handler; throw 400 on failure</td></tr>
+<tr><td>9 built-in pipes</td><td>ParseInt, ParseFloat, ParseBool, ParseArray, ParseUUID, ParseEnum, Validation, DefaultValue, ParseFile</td></tr>
+<tr><td>Guards</td><td>Allow or block requests based on auth/roles; implement <span class="ic">CanActivate</span></td></tr>
+<tr><td>@Injectable()</td><td>Marks a class so NestJS can manage and inject it</td></tr>
+<tr><td>@Inject()</td><td>Used in constructor to inject non-class providers</td></tr>
+<tr><td>Async in NestJS</td><td>Use <span class="ic">async/await</span> — NestJS auto-handles Promises in route handlers</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>Full request lifecycle in NestJS</h3>
+<pre><code>Incoming HTTP Request
+  → Guard (is this user allowed?)
+    → Pipe (is the input valid/correct type?)
+      → Controller method (route handler)
+        → Service (business logic / DB)
+      ← Controller returns result
+  ← Response sent to client</code></pre>
+</div>
+
+<div class="sec">
+<h3>Minimal working NestJS app structure</h3>
+<pre><code>// cats.module.ts
+@Module({ controllers: [CatsController], providers: [CatsService] })
+export class CatsModule {}
+
+// cats.service.ts
+@Injectable()
+export class CatsService {
+  findAll() { return ['Tom', 'Jerry']; }
+}
+
+// cats.controller.ts
+@Controller('cats')
+export class CatsController {
+  constructor(private catsService: CatsService) {}
+
+  @Get()
+  findAll() { return this.catsService.findAll(); }
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return `cat #${id}`;
+  }
+
+  @Post()
+  create(@Body() body: any) {
+    return body;
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>Decorator quick reference</h3>
+<pre><code>// Class
+@Module()        // define a module
+@Controller()    // define a controller
+@Injectable()    // mark as injectable service
+
+// Method (HTTP verbs)
+@Get()  @Post()  @Put()  @Patch()  @Delete()
+
+// Parameters
+@Param('id')     // URL param: /cats/:id
+@Body()          // request body (JSON)
+@Query('name')   // query string: ?name=Tom
+@Req()           // full request object
+@Res()           // full response object
+
+// Guards
+@UseGuards(AuthGuard)   // apply a guard to a route</code></pre>
+</div>
+</div>
+
+</div>
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

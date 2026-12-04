@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React Native — Q&A Notes</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 8px;
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --surface-3: #252d3a;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --bg-accent: rgba(56,139,253,0.10);
+  --border-accent: rgba(56,139,253,0.30);
+  --text-accent: #79c0ff;
+  --bg-success: rgba(46,160,67,0.10);
+  --border-success: rgba(46,160,67,0.30);
+  --text-success: #7ee787;
+  --bg-warning: rgba(187,128,9,0.10);
+  --border-warning: rgba(187,128,9,0.30);
+  --text-warning: #e3b341;
+  --bg-danger: rgba(248,81,73,0.12);
+  --border-danger: rgba(248,81,73,0.30);
+  --text-danger: #ff7b72;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
+body { padding: 1rem 1.25rem 3rem; max-width: 900px; margin: 0 auto; }
+.home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); text-decoration: none; margin-bottom: 1.1rem; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface-1); transition: color 0.15s, border-color 0.15s; }
+.home-link:hover { color: var(--text-accent); border-color: var(--border-accent); }
+</style>
+</head>
+<body>
+<a class="home-link" href="index.html">← Home</a>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary)}
+.wrap{padding:0.5rem 0 2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;position:sticky;top:0;background:var(--surface-0);padding:0.5rem 0;z-index:10;border-bottom:0.5px solid var(--border)}
+.tab{padding:6px 13px;border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer;font-size:12.5px;color:var(--text-secondary);background:var(--surface-1)}
+.tab:hover{background:var(--surface-2);color:var(--text-primary)}
+.tab.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.panel{display:none}.panel.active{display:block;padding-top:0.75rem}
+h3{font-size:14px;font-weight:500;margin:1.1rem 0 0.35rem;color:var(--text-primary)}
+p,li{font-size:13px;line-height:1.7;color:var(--text-secondary)}
+ul{padding-left:1.1rem;margin-bottom:0.6rem}
+li{margin-bottom:2px}
+pre{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;margin:0.6rem 0 1rem}
+code{font-family:var(--font-mono);font-size:12px;color:var(--text-primary)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0.7rem 0}
+.box{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:0.75rem 0.9rem}
+.box h4{font-size:12.5px;font-weight:500;margin-bottom:6px;color:var(--text-primary)}
+.box p,.box li{font-size:12px}
+.tip{background:var(--bg-success);border:0.5px solid var(--border-success);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-success)}
+.info{background:var(--bg-accent);border:0.5px solid var(--border-accent);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-accent)}
+.warn{background:var(--bg-warning);border:0.5px solid var(--border-warning);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-warning)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0.7rem 0 1rem}
+th{text-align:left;padding:6px 10px;background:var(--surface-1);font-weight:500;border-bottom:0.5px solid var(--border-strong);color:var(--text-primary)}
+td{padding:6px 10px;border-bottom:0.5px solid var(--border);color:var(--text-secondary);vertical-align:top}
+.qnum{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;margin-right:6px;background:var(--bg-danger);color:var(--text-danger);border:0.5px solid var(--border-danger)}
+.ic{font-family:var(--font-mono);font-size:11.5px;background:var(--surface-1);border:0.5px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text-primary)}
+.sec{margin-bottom:1.1rem}
+</style>
+
+<div class="wrap">
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:1rem">Notes from React Native Q&A document — 12 questions covered</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('react')">1. How React works</button>
+  <button class="tab" onclick="show('jsx')">2. JSX</button>
+  <button class="tab" onclick="show('components')">3 & 4. Components</button>
+  <button class="tab" onclick="show('props')">5 & 7. Props</button>
+  <button class="tab" onclick="show('state')">6 & 7. State</button>
+  <button class="tab" onclick="show('fragments')">8. Fragments</button>
+  <button class="tab" onclick="show('hooks')">9–12. Hooks</button>
+  <button class="tab" onclick="show('cheat')">Cheatsheet</button>
+</div>
+
+<!-- TAB 1: How React works -->
+<div id="react" class="panel active">
+<div class="sec">
+<p><span class="qnum">Q1</span> How does React.js work?</p>
+<p>React uses a <strong>component-based architecture</strong> and a <strong>Virtual DOM</strong> to efficiently update the UI without touching the real DOM unnecessarily.</p>
+</div>
+
+<div class="sec">
+<h3>The 6 core ideas</h3>
+<table>
+<tr><th>Concept</th><th>What it means simply</th></tr>
+<tr><td><strong>Components</strong></td><td>UI is split into small reusable pieces — like LEGO blocks</td></tr>
+<tr><td><strong>JSX</strong></td><td>Write HTML-like code inside JavaScript — React converts it</td></tr>
+<tr><td><strong>Virtual DOM</strong></td><td>A lightweight JS copy of the real DOM kept in memory</td></tr>
+<tr><td><strong>Reconciliation</strong></td><td>React compares old vs new Virtual DOM and updates only changed parts</td></tr>
+<tr><td><strong>One-way data flow</strong></td><td>Data flows parent → child via props only — predictable and traceable</td></tr>
+<tr><td><strong>State management</strong></td><td>When state changes, React auto re-renders the affected component</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>How the Virtual DOM works — step by step</h3>
+<ol style="padding-left:1.2rem;margin-bottom:0.6rem">
+<li style="font-size:13px;line-height:1.7;margin-bottom:3px">Component state changes (e.g. button pressed)</li>
+<li style="font-size:13px;line-height:1.7;margin-bottom:3px">React creates a new Virtual DOM tree</li>
+<li style="font-size:13px;line-height:1.7;margin-bottom:3px">React <em>diffs</em> new vs old Virtual DOM (reconciliation)</li>
+<li style="font-size:13px;line-height:1.7;margin-bottom:3px">Only the changed nodes are updated in the real DOM</li>
+<li style="font-size:13px;line-height:1.7;">Browser repaints only the changed area — fast!</li>
+</ol>
+</div>
+
+<div class="tip">Why Virtual DOM? Directly manipulating the real DOM is slow. The Virtual DOM is just a plain JS object — diffing JS objects is much faster than DOM operations.</div>
+</div>
+
+<!-- TAB 2: JSX -->
+<div id="jsx" class="panel">
+<div class="sec">
+<p><span class="qnum">Q2</span> What is JSX and how is it converted to JavaScript?</p>
+<p>JSX is a <strong>syntax extension</strong> for JavaScript. It lets you write HTML-looking code inside JS files. It is NOT HTML — it gets converted to plain JavaScript by a tool called <strong>Babel</strong>.</p>
+</div>
+
+<div class="sec">
+<h3>What JSX looks like</h3>
+<pre><code>// You write this JSX:
+const name = "Tanvir";
+const element = (
+  &lt;h1&gt;Hello, {name}. Welcome!&lt;/h1&gt;
+  // ↑ curly braces {} embed any JS expression
+);</code></pre>
+</div>
+
+<div class="sec">
+<h3>What Babel converts it to</h3>
+<pre><code>// Babel converts JSX → plain JS:
+const element = React.createElement("h1", null, "Hello, ", name, ". Welcome!");</code></pre>
+<p>Every JSX tag becomes a <span class="ic">React.createElement(tag, props, children)</span> call. The browser never sees JSX — only plain JS.</p>
+</div>
+
+<div class="sec">
+<h3>JSX rules to remember</h3>
+<ul>
+<li>All tags must be closed: <span class="ic">&lt;Image /&gt;</span> not <span class="ic">&lt;Image&gt;</span></li>
+<li>Return one root element — wrap siblings in <span class="ic">&lt;View&gt;</span> or <span class="ic">&lt;&gt;</span></li>
+<li>Use <span class="ic">{}</span> for any JS expression: <span class="ic">{name}</span>, <span class="ic">{2 + 2}</span>, <span class="ic">{isLoggedIn ? 'Yes' : 'No'}</span></li>
+<li><span class="ic">class</span> → <span class="ic">className</span> (in React web), style must be a JS object</li>
+</ul>
+</div>
+</div>
+
+<!-- TAB 3: Components -->
+<div id="components" class="panel">
+<div class="sec">
+<p><span class="qnum">Q3</span> What is a React component?</p>
+<p>A component is a reusable, independent piece of UI. Every React/React Native app is made up of components. Think of them as custom building blocks — you compose them to build the full screen.</p>
+</div>
+
+<div class="sec">
+<p><span class="qnum">Q4</span> Functional vs Class components</p>
+<div class="vs">
+<div class="box">
+<h4>Functional Component (modern)</h4>
+<pre><code>const Greeting = ({ name }) => {
+  return &lt;Text&gt;Hello {name}&lt;/Text&gt;;
+};</code></pre>
+<ul>
+<li>Just a plain JS function</li>
+<li>No <span class="ic">render()</span> method needed</li>
+<li>Uses <strong>hooks</strong> for state/lifecycle</li>
+<li>Less boilerplate — preferred today</li>
+<li>Also called <em>stateless</em> (before hooks)</li>
+</ul>
+</div>
+<div class="box">
+<h4>Class Component (older)</h4>
+<pre><code>class Greeting extends React.Component {
+  render() {
+    return &lt;Text&gt;Hello {this.props.name}&lt;/Text&gt;;
+  }
+}</code></pre>
+<ul>
+<li>Extends <span class="ic">React.Component</span></li>
+<li>Must have <span class="ic">render()</span> returning JSX</li>
+<li>Uses <span class="ic">this.state</span> and <span class="ic">this.setState()</span></li>
+<li>Has lifecycle methods like <span class="ic">componentDidMount</span></li>
+<li>More boilerplate — older style</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>Full comparison table</h3>
+<table>
+<tr><th>Feature</th><th>Functional</th><th>Class</th></tr>
+<tr><td>Syntax</td><td>Plain JS function</td><td>Extends React.Component</td></tr>
+<tr><td>render()</td><td>Not needed</td><td>Required</td></tr>
+<tr><td>State</td><td><span class="ic">useState</span> hook</td><td><span class="ic">this.state</span> + <span class="ic">this.setState()</span></td></tr>
+<tr><td>Lifecycle</td><td><span class="ic">useEffect</span> hook</td><td><span class="ic">componentDidMount</span> etc.</td></tr>
+<tr><td>Constructor</td><td>Not needed</td><td>Used for state init</td></tr>
+<tr><td><span class="ic">this</span> keyword</td><td>Not used</td><td>Used everywhere</td></tr>
+<tr><td>Preferred today?</td><td>✅ Yes</td><td>❌ Legacy</td></tr>
+</table>
+</div>
+<div class="tip">For exams: functional components use hooks, class components use this.state/this.setState and lifecycle methods.</div>
+</div>
+
+<!-- TAB 4: Props -->
+<div id="props" class="panel">
+<div class="sec">
+<p><span class="qnum">Q5</span> What are props and default props?</p>
+<p><strong>Props</strong> (properties) are how a parent component passes data to a child. They are read-only inside the child — like function arguments.</p>
+</div>
+
+<div class="sec">
+<h3>Passing and reading props</h3>
+<pre><code>// Parent passes props:
+&lt;UserCard name="Tanvir" age={21} /&gt;
+
+// Child reads props:
+// Class style:
+class UserCard extends React.Component {
+  render() {
+    return &lt;Text&gt;{this.props.name}, {this.props.age}&lt;/Text&gt;;
+  }
+}
+
+// Functional style (cleaner):
+const UserCard = ({ name, age }) =&gt; (
+  &lt;Text&gt;{name}, {age}&lt;/Text&gt;
+);</code></pre>
+</div>
+
+<div class="sec">
+<h3>Default props — fallback values</h3>
+<p>If the parent doesn't pass a prop, default props kick in to prevent <span class="ic">undefined</span> errors.</p>
+<pre><code>// Class component:
+class Button extends React.Component {
+  render() {
+    return &lt;Text&gt;{this.props.label}&lt;/Text&gt;;
+  }
+}
+Button.defaultProps = { label: 'Click me' };
+
+// Functional component — use default parameter values:
+const Button = ({ label = 'Click me' }) =&gt; (
+  &lt;Text&gt;{label}&lt;/Text&gt;
+);</code></pre>
+</div>
+
+<div class="sec">
+<h3>Props rules</h3>
+<ul>
+<li>Props flow <strong>one way</strong> — parent to child only</li>
+<li>Child <strong>cannot modify</strong> props — they are immutable (read-only)</li>
+<li>Non-string values use <span class="ic">{}</span>: <span class="ic">age={21}</span>, <span class="ic">active={true}</span>, <span class="ic">onPress={fn}</span></li>
+<li>Strings use quotes: <span class="ic">name="Tanvir"</span></li>
+</ul>
+</div>
+</div>
+
+<!-- TAB 5: State -->
+<div id="state" class="panel">
+<div class="sec">
+<p><span class="qnum">Q6</span> What is state and how do you update it?</p>
+<p>State is the internal, mutable data of a component. When state changes, React automatically re-renders the component to show the updated UI.</p>
+</div>
+
+<div class="sec">
+<h3>State in functional components — useState</h3>
+<pre><code>import { useState } from 'react';
+
+const Counter = () => {
+  const [count, setCount] = useState(0);
+  //     ↑ read   ↑ write    ↑ initial value
+
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Count: {count}&lt;/Text&gt;
+      &lt;TouchableOpacity onPress={() =&gt; setCount(count + 1)}&gt;
+        &lt;Text&gt;Add 1&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};</code></pre>
+</div>
+
+<div class="sec">
+<h3>State in class components — this.state</h3>
+<pre><code>class Counter extends React.Component {
+  state = { count: 0 }  // initialize state
+
+  increment = () => {
+    this.setState({ count: this.state.count + 1 });
+    // NEVER do: this.state.count = 1  ← this won't re-render!
+  }
+
+  render() {
+    return (
+      &lt;View&gt;
+        &lt;Text&gt;{this.state.count}&lt;/Text&gt;
+        &lt;TouchableOpacity onPress={this.increment}&gt;
+          &lt;Text&gt;Add 1&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/View&gt;
+    );
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>When new state depends on old state — use the function form</h3>
+<pre><code>// UNSAFE — may use stale value:
+setCount(count + 1);
+
+// SAFE — always uses latest value:
+setCount(prev => prev + 1);
+
+// Class equivalent:
+this.setState(prev => ({ count: prev.count + 1 }));</code></pre>
+<div class="warn">State updates are <strong>asynchronous</strong> — don't read state immediately after setting it. Use the functional form when new state depends on old state.</div>
+</div>
+
+<div class="sec">
+<p><span class="qnum">Q7</span> Props vs State comparison</p>
+<table>
+<tr><th>Aspect</th><th>Props</th><th>State</th></tr>
+<tr><td>Source</td><td>Passed from parent</td><td>Defined inside component</td></tr>
+<tr><td>Mutability</td><td>Immutable (read-only)</td><td>Mutable (can be updated)</td></tr>
+<tr><td>Who can change it</td><td>Only the parent</td><td>Only the component itself</td></tr>
+<tr><td>Causes re-render?</td><td>Yes, when parent updates</td><td>Yes, when setState/setX is called</td></tr>
+<tr><td>Example</td><td>Passing a button label or click handler</td><td>A counter value, form input, loading flag</td></tr>
+</table>
+</div>
+</div>
+
+<!-- TAB 6: Fragments -->
+<div id="fragments" class="panel">
+<div class="sec">
+<p><span class="qnum">Q8</span> What are fragments in React?</p>
+<p>Fragments let you return multiple elements from a component without adding an extra wrapper node to the DOM/UI tree.</p>
+</div>
+
+<div class="sec">
+<h3>The problem — unnecessary wrapper</h3>
+<pre><code>// This adds a pointless extra View just to satisfy "one root":
+return (
+  &lt;View&gt;         {/* ← unnecessary wrapper */}
+    &lt;Text&gt;First&lt;/Text&gt;
+    &lt;Text&gt;Second&lt;/Text&gt;
+  &lt;/View&gt;
+);</code></pre>
+</div>
+
+<div class="sec">
+<h3>The solution — Fragment</h3>
+<pre><code>// Short syntax (most common):
+return (
+  &lt;&gt;
+    &lt;Text&gt;First&lt;/Text&gt;
+    &lt;Text&gt;Second&lt;/Text&gt;
+  &lt;/&gt;
+);
+
+// Full syntax (needed if you use key prop — e.g. in lists):
+return (
+  &lt;React.Fragment key={item.id}&gt;
+    &lt;Text&gt;{item.name}&lt;/Text&gt;
+    &lt;Text&gt;{item.date}&lt;/Text&gt;
+  &lt;/React.Fragment&gt;
+);</code></pre>
+</div>
+
+<div class="sec">
+<h3>When to use fragments</h3>
+<ul>
+<li>Returning multiple elements from a component</li>
+<li>Inside lists where each item renders 2+ elements</li>
+<li>Inside tables — a <span class="ic">&lt;div&gt;</span> wrapper would break table structure</li>
+<li>Anywhere you want a clean, wrapper-free DOM</li>
+</ul>
+</div>
+
+<div class="vs">
+<div class="box">
+<h4><span class="ic">&lt;&gt;&lt;/&gt;</span> short syntax</h4>
+<ul>
+<li>Cleaner to write</li>
+<li>Cannot use attributes</li>
+<li>Cannot use <span class="ic">key</span> prop</li>
+</ul>
+</div>
+<div class="box">
+<h4><span class="ic">&lt;React.Fragment&gt;</span></h4>
+<ul>
+<li>Slightly more verbose</li>
+<li>Can use <span class="ic">key</span> prop</li>
+<li>Use in <span class="ic">.map()</span> lists</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- TAB 7: Hooks -->
+<div id="hooks" class="panel">
+<div class="sec">
+<p><span class="qnum">Q9</span> What are hooks and why were they introduced?</p>
+<p>Hooks are special functions starting with <span class="ic">use</span> that let <strong>functional components</strong> use state, lifecycle methods, and other React features — things that previously required class components.</p>
+<h3>Why hooks were introduced</h3>
+<ul>
+<li>Class components had too much boilerplate (<span class="ic">this</span>, constructors, bind)</li>
+<li>Logic was hard to reuse across components</li>
+<li>Hooks allow cleaner, shorter, more composable code</li>
+</ul>
+</div>
+
+<div class="sec">
+<p><span class="qnum">Q10</span> How does useState work?</p>
+<pre><code>import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+  // useState(0) → returns [currentValue, setterFunction]
+  // count = current value (read)
+  // setCount = function to update it (write)
+  // 0 = initial value when component first mounts
+
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Count: {count}&lt;/Text&gt;
+      &lt;TouchableOpacity onPress={() =&gt; setCount(count + 1)}&gt;
+        &lt;Text&gt;Increment&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+<div class="info">When <span class="ic">setCount</span> is called, React re-renders <span class="ic">Counter</span> with the new <span class="ic">count</span> value automatically.</div>
+</div>
+
+<div class="sec">
+<p><span class="qnum">Q11</span> useEffect vs useLayoutEffect</p>
+<table>
+<tr><th>Feature</th><th>useEffect</th><th>useLayoutEffect</th></tr>
+<tr><td>When it runs</td><td>After render AND after browser paints</td><td>After DOM update but BEFORE browser paints</td></tr>
+<tr><td>Blocking?</td><td>Non-blocking (async)</td><td>Blocking (sync)</td></tr>
+<tr><td>Use for</td><td>Data fetching, subscriptions, timers, API calls</td><td>Reading/measuring DOM layout, sync DOM updates</td></tr>
+<tr><td>Risk</td><td>Safe for almost everything</td><td>Heavy logic here can slow rendering</td></tr>
+<tr><td>How often used</td><td>Very common — default choice</td><td>Rarely — only for layout measurements</td></tr>
+</table>
+<div class="tip">Rule of thumb: always use <span class="ic">useEffect</span> unless you specifically need to read DOM measurements before the browser paints.</div>
+
+<h3>useEffect dependency array patterns</h3>
+<pre><code>// Run once on mount (like componentDidMount):
+useEffect(() => { fetchData(); }, []);
+
+// Run when 'url' changes:
+useEffect(() => { fetchData(url); }, [url]);
+
+// Run after every render (no array — usually avoid):
+useEffect(() => { doSomething(); });</code></pre>
+</div>
+
+<div class="sec">
+<p><span class="qnum">Q12</span> Custom hooks — what and how</p>
+<p>A custom hook is a JS function whose name starts with <span class="ic">use</span> and which calls other hooks inside. Used to extract and <strong>reuse stateful logic</strong> across multiple components.</p>
+<pre><code>// Custom hook: useFetch.js
+import { useState, useEffect } from 'react';
+
+function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(url)
+      .then(res =&gt; res.json())
+      .then(data =&gt; {
+        setData(data);
+        setLoading(false);
+      });
+  }, [url]);
+
+  return { data, loading };  // ← return whatever components need
+}
+
+export default useFetch;</code></pre>
+
+<pre><code>// Using the custom hook in any component:
+function NewsScreen() {
+  const { data, loading } = useFetch('https://api.example.com/news');
+
+  if (loading) return &lt;Text&gt;Loading...&lt;/Text&gt;;
+  return &lt;Text&gt;{data.title}&lt;/Text&gt;;
+}</code></pre>
+
+<div class="vs">
+<div class="box">
+<h4>Without custom hook</h4>
+<p>Every component that needs to fetch data copies the same useState + useEffect + fetch logic — messy and repeated.</p>
+</div>
+<div class="box">
+<h4>With custom hook</h4>
+<p>Write the logic once in <span class="ic">useFetch</span> and reuse it in any component with one line. Clean and DRY.</p>
+</div>
+</div>
+
+<h3>Rules of hooks — mandatory</h3>
+<ul>
+<li>Only call hooks at the <strong>top level</strong> — never inside if, for, while</li>
+<li>Only call hooks inside <strong>React function components</strong> or other custom hooks</li>
+<li>Custom hook names must start with <strong><span class="ic">use</span></strong></li>
+</ul>
+</div>
+</div>
+
+<!-- TAB 8: Cheatsheet -->
+<div id="cheat" class="panel">
+<div class="sec">
+<h3>All 12 questions — one-line answers</h3>
+<table>
+<tr><th>#</th><th>Question</th><th>One-line answer</th></tr>
+<tr><td>1</td><td>How React works</td><td>Component-based + Virtual DOM diffing → only changed parts update in real DOM</td></tr>
+<tr><td>2</td><td>What is JSX</td><td>HTML-like syntax in JS; Babel converts it to <span class="ic">React.createElement()</span> calls</td></tr>
+<tr><td>3</td><td>What is a component</td><td>A reusable JS function (or class) that returns UI</td></tr>
+<tr><td>4</td><td>Functional vs Class</td><td>Functional = plain function + hooks; Class = extends React.Component + this.state + render()</td></tr>
+<tr><td>5</td><td>Props & default props</td><td>Props = read-only data from parent; defaultProps = fallback if parent doesn't pass them</td></tr>
+<tr><td>6</td><td>State & updates</td><td>Internal mutable data; update with setState/useState setter — never modify directly</td></tr>
+<tr><td>7</td><td>Props vs State</td><td>Props = from parent, immutable; State = internal, mutable, triggers re-render when changed</td></tr>
+<tr><td>8</td><td>Fragments</td><td><span class="ic">&lt;&gt;&lt;/&gt;</span> groups multiple elements without adding a real DOM node</td></tr>
+<tr><td>9</td><td>What are hooks</td><td>Functions starting with <span class="ic">use</span> that give functional components state + lifecycle powers</td></tr>
+<tr><td>10</td><td>useState</td><td><span class="ic">const [x, setX] = useState(init)</span> — calling setX triggers re-render</td></tr>
+<tr><td>11</td><td>useEffect vs useLayoutEffect</td><td>useEffect = after paint (default); useLayoutEffect = before paint (DOM measurements)</td></tr>
+<tr><td>12</td><td>Custom hooks</td><td>A function starting with <span class="ic">use</span> that wraps useState/useEffect to reuse logic</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>Key code snippets to memorize</h3>
+<pre><code>// useState
+const [value, setValue] = useState(initialValue);
+
+// useEffect — on mount only
+useEffect(() => { /* fetch data */ }, []);
+
+// Custom hook template
+function useMyHook(param) {
+  const [data, setData] = useState(null);
+  useEffect(() => { /* logic */ }, [param]);
+  return { data };
+}
+
+// JSX → JS (Babel)
+&lt;h1&gt;Hello&lt;/h1&gt;  →  React.createElement("h1", null, "Hello")
+
+// Default props (functional)
+const Btn = ({ label = 'Click me' }) => &lt;Text&gt;{label}&lt;/Text&gt;;
+
+// Fragment
+return ( &lt;&gt; &lt;Text&gt;A&lt;/Text&gt; &lt;Text&gt;B&lt;/Text&gt; &lt;/&gt; );</code></pre>
+</div>
+
+<div class="sec">
+<h3>useState vs this.setState — side by side</h3>
+<pre><code>// Functional (useState):
+const [name, setName] = useState('');
+setName('Tanvir');
+
+// Class (this.setState):
+state = { name: '' }
+this.setState({ name: 'Tanvir' });
+// Read: this.state.name</code></pre>
+</div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

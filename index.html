@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Tanvir Ahmad (ID: 0112230702)">
+<title>Tanvir Ahmad's Exam Notes</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 10px;
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --bg-accent: rgba(56,139,253,0.10);
+  --border-accent: rgba(56,139,253,0.35);
+  --text-accent: #79c0ff;
+  --bg-success: rgba(46,160,67,0.10);
+  --border-success: rgba(46,160,67,0.30);
+  --text-success: #7ee787;
+  --bg-warning: rgba(187,128,9,0.10);
+  --border-warning: rgba(187,128,9,0.30);
+  --text-warning: #e3b341;
+  --bg-danger: rgba(248,81,73,0.12);
+  --border-danger: rgba(248,81,73,0.30);
+  --text-danger: #ff7b72;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
+body { padding: 2rem 1.25rem 4rem; max-width: 720px; margin: 0 auto; }
+
+/* header */
+.header { margin-bottom: 2.5rem; }
+.header h1 { font-size: 22px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.header p  { font-size: 13px; color: var(--text-muted); }
+.badge {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 20px; margin-left: 8px;
+  vertical-align: middle; letter-spacing: 0.03em;
+}
+.badge-blue   { background: var(--bg-accent);   border: 0.5px solid var(--border-accent);   color: var(--text-accent); }
+.badge-green  { background: var(--bg-success);  border: 0.5px solid var(--border-success);  color: var(--text-success); }
+.badge-yellow { background: var(--bg-warning);  border: 0.5px solid var(--border-warning);  color: var(--text-warning); }
+.badge-red    { background: var(--bg-danger);   border: 0.5px solid var(--border-danger);   color: var(--text-danger); }
+
+/* section label */
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--text-muted); text-transform: uppercase;
+  margin-bottom: 0.65rem; margin-top: 2rem;
+}
+
+/* cards */
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  display: block; text-decoration: none;
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  cursor: pointer;
+}
+.card:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.card-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.card-arrow { font-size: 14px; color: var(--text-muted); }
+.card:hover .card-arrow { color: var(--text-accent); }
+.card-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tag {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 20px;
+  border: 0.5px solid var(--border); color: var(--text-muted);
+  background: var(--surface-2); font-family: var(--font-mono);
+}
+
+/* divider */
+hr { border: none; border-top: 0.5px solid var(--border); margin: 2rem 0; }
+
+/* footer */
+.footer { margin-top: 3rem; font-size: 11.5px; color: var(--text-muted); text-align: center; line-height: 1.8; }
+.footer a { color: var(--text-accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 Exam Notes <span class="badge badge-blue">UIU · CSE</span></h1>
+  <p>All study notes in one place — click any card to open.</p>
+</div>
+
+<p class="section-label">📖 Language Fundamentals</p>
+<div class="cards">
+
+  <a class="card" href="git_js_ts_notes.html">
+    <div class="card-top">
+      <span class="card-title">Git + JavaScript + TypeScript <span class="badge badge-yellow">Ch. 1–3</span></span>
+      <span class="card-arrow">→</span>
+    </div>
+    <p class="card-desc">Full exam notes for the first 3 chapters: Git workflow (init → add → commit → push), Git vs GitHub, JS variables/functions/DOM/events/calculator functions, TypeScript type annotations, interfaces, classes, access modifiers, enums, and generics. Includes previous final Q&amp;A and a full cheatsheet tab.</p>
+    <div class="card-tags">
+      <span class="tag">Git</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">VCS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">DOM</span>
+      <span class="tag">Events</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">Interfaces</span>
+      <span class="tag">Generics</span>
+    </div>
+  </a>
+
+</div>
+
+<p class="section-label">📱 React Native / Frontend</p>
+<div class="cards">
+
+  <a class="card" href="cse4181_exam_notes.html">
+    <div class="card-top">
+      <span class="card-title">CSE 4181 — Exam Notes <span class="badge badge-yellow">Summer 2025</span></span>
+      <span class="card-arrow">→</span>
+    </div>
+    <p class="card-desc">Past exam solutions: Ionic/JS calculator (Save/Recall, square button), NestJS marketplace GET API, custom hooks, Git commit, props vs state, reusable NewsCard component, useState in component Y.</p>
+    <div class="card-tags">
+      <span class="tag">Ionic</span>
+      <span class="tag">NestJS</span>
+      <span class="tag">React Native</span>
+      <span class="tag">Custom Hooks</span>
+      <span class="tag">Git</span>
+    </div>
+  </a>
+
+  <a class="card" href="react_native_qna_notes.html">
+    <div class="card-top">
+      <span class="card-title">React Native — Q&amp;A Notes <span class="badge badge-green">12 Questions</span></span>
+      <span class="card-arrow">→</span>
+    </div>
+    <p class="card-desc">Deep dive into React fundamentals: Virtual DOM, JSX &amp; Babel, functional vs class components, props &amp; default props, state management, fragments, hooks (useState, useEffect, useLayoutEffect), custom hooks.</p>
+    <div class="card-tags">
+      <span class="tag">Virtual DOM</span>
+      <span class="tag">JSX</span>
+      <span class="tag">useState</span>
+      <span class="tag">useEffect</span>
+      <span class="tag">Fragments</span>
+      <span class="tag">Custom Hooks</span>
+    </div>
+  </a>
+
+</div>
+
+<p class="section-label">🔧 Backend / NestJS</p>
+<div class="cards">
+
+  <a class="card" href="nestjs_notes.html">
+    <div class="card-top">
+      <span class="card-title">NestJS — Study Notes <span class="badge badge-blue">Full Coverage</span></span>
+      <span class="card-arrow">→</span>
+    </div>
+    <p class="card-desc">Full NestJS from scratch: what it is, CLI setup, modules/controllers/services, decorators (@Get, @Post, @Param, @Body), pipes (all 9 built-ins), guards, dependency injection (@Injectable vs @Inject), async/await in handlers.</p>
+    <div class="card-tags">
+      <span class="tag">Controllers</span>
+      <span class="tag">Services</span>
+      <span class="tag">Decorators</span>
+      <span class="tag">Pipes</span>
+      <span class="tag">Guards</span>
+      <span class="tag">DI</span>
+      <span class="tag">Async</span>
+    </div>
+  </a>
+
+</div>
+
+<p class="section-label">📝 Solved Exam Papers</p>
+<div class="cards">
+
+  <a class="card" href="full_exam_solutions.html">
+    <div class="card-top">
+      <span class="card-title">Full Exam Solutions <span class="badge badge-red">10 marks each</span></span>
+      <span class="card-arrow">→</span>
+    </div>
+    <p class="card-desc">Complete solutions for 3 exam questions: Q1 Reminder App (state, add/delete, JS vs TS), Q2 E-Commerce Backend (loyalty cron, POST /orders, useState role), Q3 Register Screen (fetch POST /reg, HTTP method comparison, state vs props).</p>
+    <div class="card-tags">
+      <span class="tag">Reminder App</span>
+      <span class="tag">E-Commerce</span>
+      <span class="tag">RegisterScreen</span>
+      <span class="tag">POST /orders</span>
+      <span class="tag">State vs Props</span>
+    </div>
+  </a>
+
+</div>
+
+<hr>
+
+<div class="footer">
+  <div><strong>Tanvir Ahmad</strong> · ID: 0112230702 · UIU CSE</div>
+  <div>
+    <a href="mailto:tahmad223702@bscse.uiu.ac.bd">tahmad223702@bscse.uiu.ac.bd</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/tanvir806" target="_blank" rel="noopener noreferrer">github.com/tanvir806</a>
+  </div>
+</div>
+
+</body>
+</html>

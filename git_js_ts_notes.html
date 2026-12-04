@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git + JS + TypeScript — Exam Notes</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 8px;
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --surface-3: #252d3a;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --bg-accent: rgba(56,139,253,0.10);
+  --border-accent: rgba(56,139,253,0.30);
+  --text-accent: #79c0ff;
+  --bg-success: rgba(46,160,67,0.10);
+  --border-success: rgba(46,160,67,0.30);
+  --text-success: #7ee787;
+  --bg-warning: rgba(187,128,9,0.10);
+  --border-warning: rgba(187,128,9,0.30);
+  --text-warning: #e3b341;
+  --bg-danger: rgba(248,81,73,0.12);
+  --border-danger: rgba(248,81,73,0.30);
+  --text-danger: #ff7b72;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
+body { padding: 1rem 1.25rem 3rem; max-width: 900px; margin: 0 auto; }
+
+/* home link */
+.home-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-muted); text-decoration: none;
+  margin-bottom: 1.1rem; padding: 4px 10px;
+  border: 0.5px solid var(--border); border-radius: var(--radius);
+  background: var(--surface-1); transition: color 0.15s, border-color 0.15s;
+}
+.home-link:hover { color: var(--text-accent); border-color: var(--border-accent); }
+
+/* tabs */
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 1.25rem; position: sticky; top: 0;
+  background: var(--surface-0); padding: 0.5rem 0;
+  z-index: 10; border-bottom: 0.5px solid var(--border);
+}
+.tab {
+  padding: 6px 14px; border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius); cursor: pointer; font-size: 12.5px;
+  color: var(--text-secondary); background: var(--surface-1);
+  transition: background 0.15s, color 0.15s;
+}
+.tab:hover { background: var(--surface-2); color: var(--text-primary); }
+.tab.active { background: var(--bg-accent); color: var(--text-accent); border-color: var(--border-accent); }
+.panel { display: none; }
+.panel.active { display: block; padding-top: 0.75rem; }
+
+/* typography */
+h2 { font-size: 17px; font-weight: 600; margin: 0 0 0.9rem; color: var(--text-primary); }
+h3 { font-size: 13.5px; font-weight: 500; margin: 1.1rem 0 0.35rem; color: var(--text-primary); }
+p, li { font-size: 13px; line-height: 1.75; color: var(--text-secondary); }
+ul, ol { padding-left: 1.2rem; margin-bottom: 0.6rem; }
+li { margin-bottom: 2px; }
+strong { color: var(--text-primary); font-weight: 500; }
+.sec { margin-bottom: 1.4rem; }
+
+/* code */
+pre {
+  background: var(--surface-1); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px;
+  overflow-x: auto; margin: 0.6rem 0 1rem;
+}
+code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-primary); }
+.ic {
+  font-family: var(--font-mono); font-size: 11.5px;
+  background: var(--surface-1); border: 0.5px solid var(--border);
+  border-radius: 4px; padding: 1px 5px; color: var(--text-primary);
+}
+
+/* callouts */
+.tip  { background: var(--bg-success); border: 0.5px solid var(--border-success); border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-success); }
+.info { background: var(--bg-accent);  border: 0.5px solid var(--border-accent);  border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-accent); }
+.warn { background: var(--bg-warning); border: 0.5px solid var(--border-warning); border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-warning); }
+.exam { background: var(--bg-danger);  border: 0.5px solid var(--border-danger);  border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-danger); }
+
+/* badges */
+.qb {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 10px; margin-right: 6px; margin-bottom: 6px;
+  background: var(--bg-danger); color: var(--text-danger); border: 0.5px solid var(--border-danger);
+}
+.star { color: var(--text-warning); font-size: 12px; margin-left: 3px; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 0.7rem 0 1rem; }
+th { text-align: left; padding: 6px 10px; background: var(--surface-1); font-weight: 500; border-bottom: 0.5px solid var(--border-strong); color: var(--text-primary); }
+td { padding: 6px 10px; border-bottom: 0.5px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+
+/* two-col grid */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0.7rem 0; }
+.box { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 12px; padding: 0.75rem 0.9rem; }
+.box h4 { font-size: 12.5px; font-weight: 500; margin-bottom: 5px; color: var(--text-primary); }
+.box p, .box li { font-size: 12px; }
+
+/* flow diagram */
+.flow {
+  background: var(--surface-1); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.2rem; margin: 0.7rem 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+}
+.flow-step {
+  font-size: 12.5px; color: var(--text-primary); font-family: var(--font-mono);
+  display: flex; align-items: center; gap: 8px;
+}
+.flow-arrow { color: var(--text-muted); font-size: 11px; margin-left: 6px; }
+
+/* cheatsheet grid */
+.cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0.7rem 0; }
+.cheat-box { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.9rem; }
+.cheat-box h4 { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.cheat-box p, .cheat-box li { font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+<a class="home-link" href="index.html">← Home</a>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('git')">Ch.1 — Git &amp; GitHub</button>
+  <button class="tab" onclick="show('js')">Ch.2 — JavaScript</button>
+  <button class="tab" onclick="show('ts')">Ch.3 — TypeScript</button>
+  <button class="tab" onclick="show('cheat')">⚡ Cheatsheet</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ GIT ══ -->
+<div id="git" class="panel active">
+
+<h2>Chapter 1: Git &amp; GitHub</h2>
+
+<div class="sec">
+<h3>1. What is a Version Control System (VCS)?</h3>
+<p>A VCS records every change made to source code over time, so you can track history, restore previous versions, and collaborate without overwriting each other's work. Git is the most widely used VCS.</p>
+<div class="vs">
+<div class="box">
+<h4>❌ Without Git</h4>
+<pre><code>project_final
+project_final_new
+project_final_latest
+project_final_latest2
+project_real_final</code></pre>
+<p style="font-size:12px">Very confusing — no history.</p>
+</div>
+<div class="box">
+<h4>✅ With Git</h4>
+<pre><code>Commit 1 — initial
+Commit 2 — login page
+Commit 3 — register
+Commit 4 — bug fix</code></pre>
+<p style="font-size:12px">Every version is saved cleanly.</p>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>2. What is Git? <span class="star">⭐</span></h3>
+<div class="exam">Exam definition: <strong>Git is a distributed Version Control System that keeps track of changes in source code and helps developers collaborate efficiently.</strong></div>
+<p style="margin-top:8px">Features: tracks history · works offline · supports multiple developers · fast · easy rollback · open source.</p>
+</div>
+
+<div class="sec">
+<h3>3. Git vs GitHub <span class="star">⭐⭐</span></h3>
+<table>
+<tr><th>Git</th><th>GitHub</th></tr>
+<tr><td>Software / tool</td><td>Website / cloud platform</td></tr>
+<tr><td>Installed on your computer</td><td>Stores repositories online</td></tr>
+<tr><td>Tracks code changes</td><td>Hosts Git repos for sharing</td></tr>
+<tr><td>Works offline</td><td>Requires internet</td></tr>
+<tr><td>Command-line tool</td><td>Web application</td></tr>
+</table>
+<div class="tip"><strong>Easy memory:</strong> Git = Engine &nbsp;|&nbsp; GitHub = Garage. Git does the work; GitHub stores the project online.</div>
+</div>
+
+<div class="sec">
+<h3>4. Git Workflow <span class="star">⭐⭐⭐</span> — Most important diagram</h3>
+<div class="flow">
+  <span class="flow-step">Working Directory<span class="flow-arrow">↓ git add</span></span>
+  <span class="flow-step">Staging Area<span class="flow-arrow">↓ git commit</span></span>
+  <span class="flow-step">Local Repository<span class="flow-arrow">↓ git push</span></span>
+  <span class="flow-step">Remote Repository (GitHub)</span>
+</div>
+<div class="info">Remember the 4 stages: <strong>Working Directory → Staging Area → Local Repo → Remote Repo</strong></div>
+</div>
+
+<div class="sec">
+<h3>5. Key Concepts</h3>
+<table>
+<tr><th>Concept</th><th>What it is</th></tr>
+<tr><td><strong>Working Directory</strong></td><td>Where you write code. Git does NOT track files until you <span class="ic">git add</span> them.</td></tr>
+<tr><td><strong>Staging Area</strong></td><td>Temporary "waiting room" — holds changes you're about to commit. Think of it as selecting what to save.</td></tr>
+<tr><td><strong>Commit</strong></td><td>A snapshot of your project at a point in time. Has a unique ID, author, date, and message.</td></tr>
+<tr><td><strong>Branch</strong></td><td>An independent line of development. Main branch stays safe while you work on a feature branch.</td></tr>
+<tr><td><strong>Merge</strong></td><td>Combines changes from one branch into another.</td></tr>
+<tr><td><strong>Clone</strong></td><td>Downloads an entire repository from GitHub to your computer.</td></tr>
+<tr><td><strong>Push</strong></td><td>Uploads your local commits to GitHub.</td></tr>
+<tr><td><strong>Pull</strong></td><td>Downloads AND merges the latest changes from GitHub into your computer.</td></tr>
+<tr><td><strong>Fetch</strong></td><td>Downloads updates from remote WITHOUT merging. You review first, merge later.</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>6. Must-Know Commands <span class="star">⭐⭐⭐</span></h3>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><span class="ic">git init</span></td><td>Initialize a new repository</td></tr>
+<tr><td><span class="ic">git status</span></td><td>Check which files are staged/unstaged</td></tr>
+<tr><td><span class="ic">git add filename</span></td><td>Stage one specific file</td></tr>
+<tr><td><span class="ic">git add .</span></td><td>Stage ALL changed files</td></tr>
+<tr><td><span class="ic">git commit -m "msg"</span></td><td>Save staged changes with a message</td></tr>
+<tr><td><span class="ic">git log</span></td><td>View full commit history</td></tr>
+<tr><td><span class="ic">git branch</span></td><td>List all branches</td></tr>
+<tr><td><span class="ic">git branch feature</span></td><td>Create a new branch</td></tr>
+<tr><td><span class="ic">git checkout feature</span></td><td>Switch to a branch</td></tr>
+<tr><td><span class="ic">git merge feature</span></td><td>Merge a branch into current</td></tr>
+<tr><td><span class="ic">git clone URL</span></td><td>Download a repository</td></tr>
+<tr><td><span class="ic">git push origin main</span></td><td>Upload commits to GitHub</td></tr>
+<tr><td><span class="ic">git pull</span></td><td>Download + merge updates</td></tr>
+<tr><td><span class="ic">git fetch</span></td><td>Download updates only (no merge)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>7. Typical Workflow (Exam) <span class="star">⭐⭐⭐</span></h3>
+<pre><code>git init
+git status
+git add .
+git commit -m "First Commit"
+git push origin main</code></pre>
+<div class="warn">This exact sequence appears in practical/short-answer questions. Know it by heart.</div>
+</div>
+
+<div class="sec">
+<h3>8. Local vs Remote Repository</h3>
+<div class="vs">
+<div class="box">
+<h4>Local Repository</h4>
+<ul>
+<li>Stored on your computer</li>
+<li>Used during development</li>
+<li>Works offline</li>
+<li>Created with <span class="ic">git init</span></li>
+</ul>
+</div>
+<div class="box">
+<h4>Remote Repository</h4>
+<ul>
+<li>Stored online (GitHub, GitLab)</li>
+<li>Used for sharing & backup</li>
+<li>Requires internet</li>
+<li>Accessed with <span class="ic">git push/pull/clone</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>9. Previous Exam Questions &amp; Answers</h3>
+
+<p><span class="qb">Q — 2 marks</span> Write the Git command to commit your code.</p>
+<pre><code>git add .
+git commit -m "Completed API"
+git push origin main</code></pre>
+
+<p><span class="qb">Q — 2 marks</span> What is Staging Area?</p>
+<p>The staging area is an intermediate area where changes are prepared before creating a commit. Files are moved there using <span class="ic">git add</span>. It lets you decide exactly which changes go into the next commit.</p>
+
+<p style="margin-top:10px"><span class="qb">Q — 2 marks</span> Difference between <span class="ic">git pull</span> and <span class="ic">git fetch</span>.</p>
+<table>
+<tr><th>git pull</th><th>git fetch</th></tr>
+<tr><td>Downloads AND merges changes</td><td>Downloads only — no merge</td></tr>
+<tr><td>Immediately updates your branch</td><td>You review before merging</td></tr>
+<tr><td>Riskier if there are conflicts</td><td>Safer — you control when to merge</td></tr>
+</table>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ JS ═══ -->
+<div id="js" class="panel">
+
+<h2>Chapter 2: JavaScript</h2>
+
+<div class="sec">
+<h3>1. What is JavaScript? <span class="star">⭐</span></h3>
+<div class="exam">Exam definition: <strong>JavaScript is a client-side scripting language used to create dynamic and interactive web pages.</strong></div>
+<table style="margin-top:10px">
+<tr><th>Language</th><th>Purpose</th></tr>
+<tr><td>HTML</td><td>Structure (skeleton)</td></tr>
+<tr><td>CSS</td><td>Design (appearance)</td></tr>
+<tr><td>JavaScript</td><td>Functionality (behaviour)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>2. Advantages of JS over HTML <span class="star">⭐⭐⭐</span> — Previous final question</h3>
+<table>
+<tr><th>HTML</th><th>JavaScript</th></tr>
+<tr><td>Static — cannot change after load</td><td>Dynamic — changes page in real-time</td></tr>
+<tr><td>No calculations</td><td>Can perform calculations</td></tr>
+<tr><td>No form validation</td><td>Validates user input</td></tr>
+<tr><td>No event handling</td><td>Handles onclick, onchange, etc.</td></tr>
+<tr><td>Cannot call APIs</td><td>Communicates with servers (fetch/AJAX)</td></tr>
+<tr><td>Cannot modify page content</td><td>Can modify DOM dynamically</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>3. Variables <span class="star">⭐⭐⭐</span></h3>
+<table>
+<tr><th></th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>Redeclare</td><td>✅</td><td>❌</td><td>❌</td></tr>
+<tr><td>Reassign</td><td>✅</td><td>✅</td><td>❌</td></tr>
+<tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+<tr><td>Use today?</td><td>Avoid</td><td>✅ Preferred</td><td>✅ For constants</td></tr>
+</table>
+<pre><code>let name = "Tanvir";        // can reassign
+const PI = 3.1416;           // cannot reassign
+var age = 20;                // old way — avoid</code></pre>
+</div>
+
+<div class="sec">
+<h3>4. Data Types</h3>
+<pre><code>let age = 21;            // Number
+let name = "Tanvir";     // String
+let passed = true;       // Boolean
+let x = null;            // Null
+let y;                   // Undefined</code></pre>
+</div>
+
+<div class="sec">
+<h3>5. Operators</h3>
+<p><strong>Arithmetic:</strong> <span class="ic">+</span> <span class="ic">-</span> <span class="ic">*</span> <span class="ic">/</span> <span class="ic">%</span> <span class="ic">**</span></p>
+<p style="margin-top:6px"><strong>Comparison — important difference:</strong></p>
+<table>
+<tr><th>Operator</th><th>Compares</th><th>Example</th><th>Result</th></tr>
+<tr><td><span class="ic">==</span></td><td>Value only</td><td><span class="ic">5 == "5"</span></td><td>true</td></tr>
+<tr><td><span class="ic">===</span></td><td>Value AND type</td><td><span class="ic">5 === "5"</span></td><td>false</td></tr>
+</table>
+<p><strong>Logical:</strong> <span class="ic">&amp;&amp;</span> <span class="ic">||</span> <span class="ic">!</span></p>
+</div>
+
+<div class="sec">
+<h3>6. Functions <span class="star">⭐⭐⭐</span></h3>
+<pre><code>// Normal function
+function add(a, b) {
+  return a + b;
+}
+console.log(add(10, 20)); // 30
+
+// No parameter
+function hello() {
+  console.log("Hello");
+}
+
+// Arrow function
+const add = (a, b) => {
+  return a + b;
+}
+
+// Arrow — short form
+const add = (a, b) => a + b;</code></pre>
+</div>
+
+<div class="sec">
+<h3>7. Conditional Statements</h3>
+<pre><code>let marks = 75;
+
+if (marks >= 80) {
+  console.log("A+");
+} else if (marks >= 70) {
+  console.log("A");
+} else {
+  console.log("Fail");
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>8. Loops</h3>
+<pre><code>// for loop
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+
+// while loop
+let i = 1;
+while (i <= 5) {
+  console.log(i);
+  i++;
+}
+
+// do while
+let i = 1;
+do {
+  console.log(i);
+  i++;
+} while (i <= 5);</code></pre>
+</div>
+
+<div class="sec">
+<h3>9. Arrays</h3>
+<pre><code>let fruits = ["Apple", "Mango", "Orange"];
+
+fruits[0];       // "Apple"
+fruits.push("Banana");  // add to end
+fruits.pop();           // remove from end
+fruits.length;          // 3
+fruits.sort();          // alphabetical sort</code></pre>
+</div>
+
+<div class="sec">
+<h3>10. Objects</h3>
+<pre><code>let student = {
+  name: "Tanvir",
+  age: 21,
+  cgpa: 3.90
+};
+
+student.name;    // "Tanvir"
+student["age"];  // 21</code></pre>
+</div>
+
+<div class="sec">
+<h3>11. DOM Manipulation <span class="star">⭐⭐⭐</span></h3>
+<p>DOM = Document Object Model. It lets JavaScript access and modify HTML elements after the page loads.</p>
+<pre><code>// Select elements
+document.getElementById("title")
+document.querySelector(".btn")
+document.querySelectorAll("p")
+
+// Modify
+document.getElementById("title").innerHTML = "Welcome";
+document.getElementById("title").style.color = "red";</code></pre>
+</div>
+
+<div class="sec">
+<h3>12. Events <span class="star">⭐⭐⭐</span></h3>
+<pre><code>// HTML
+&lt;button onclick="hello()"&gt;Click&lt;/button&gt;
+
+// JS
+function hello() {
+  alert("Hello");
+}</code></pre>
+<p>Common events: <span class="ic">onclick</span> <span class="ic">onchange</span> <span class="ic">onkeyup</span> <span class="ic">onsubmit</span> <span class="ic">onmouseover</span></p>
+</div>
+
+<div class="sec">
+<h3>13. Previous Final–Style Functions <span class="star">⭐⭐⭐</span></h3>
+<p>These are exactly the kind of functions previous finals asked you to implement (calculator app):</p>
+<pre><code>let disp_val = 20;
+let saved_val = 0;
+
+// Save button — S
+function saveValue() {
+  saved_val = disp_val;
+}
+
+// Recall button — R
+function recallValue() {
+  disp_val = saved_val;
+  document.getElementById("display").innerText = disp_val;
+}
+
+// Square button — x²
+function squareValue() {
+  disp_val = disp_val * disp_val;
+  document.getElementById("display").innerText = disp_val;
+}</code></pre>
+<div class="exam">⭐ This exact pattern appeared in the previous final. Save = assign to saved_val. Recall = assign back + update DOM. Square = multiply by itself + update DOM.</div>
+</div>
+
+<div class="sec">
+<h3>14. Input / Output</h3>
+<pre><code>console.log("Hello");        // prints to browser console
+alert("Welcome");            // popup message
+let name = prompt("Name?");  // input popup</code></pre>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TS ═══ -->
+<div id="ts" class="panel">
+
+<h2>Chapter 3: TypeScript</h2>
+
+<div class="sec">
+<h3>1. What is TypeScript? <span class="star">⭐⭐⭐</span></h3>
+<div class="exam">Exam definition: <strong>TypeScript is an open-source programming language developed by Microsoft. It is a superset of JavaScript that adds static typing and compiles into JavaScript.</strong></div>
+
+<div class="flow" style="margin-top:10px">
+  <span class="flow-step">TypeScript file (.ts)<span class="flow-arrow">↓ tsc compiler</span></span>
+  <span class="flow-step">JavaScript file (.js)<span class="flow-arrow">↓ runs in</span></span>
+  <span class="flow-step">Browser / Node.js</span>
+</div>
+<div class="warn">Browser cannot execute TypeScript directly. It must be compiled to JavaScript first.</div>
+</div>
+
+<div class="sec">
+<h3>2. JavaScript vs TypeScript <span class="star">⭐⭐⭐</span></h3>
+<table>
+<tr><th>JavaScript</th><th>TypeScript</th></tr>
+<tr><td>Dynamic typing</td><td>Static typing</td></tr>
+<tr><td>Errors at runtime</td><td>Errors caught at compile time</td></tr>
+<tr><td>Runs directly in browser</td><td>Must compile to JS first</td></tr>
+<tr><td>Easier for small projects</td><td>Better for large projects</td></tr>
+<tr><td>No interfaces</td><td>Supports interfaces &amp; classes</td></tr>
+<tr><td>Less safe</td><td>More type-safe</td></tr>
+</table>
+<pre><code>// JavaScript — no error until runtime
+let age = 20;
+age = "Twenty"; // silently accepted
+
+// TypeScript — caught immediately
+let age: number = 20;
+age = "Twenty"; // ❌ Error: Type 'string' is not assignable to type 'number'</code></pre>
+</div>
+
+<div class="sec">
+<h3>3. Type Annotation <span class="star">⭐⭐⭐</span></h3>
+<p>Syntax: <span class="ic">let variableName: datatype = value;</span></p>
+<pre><code>let age: number = 20;
+let name: string = "Tanvir";
+let passed: boolean = true;
+let x: null = null;
+let y: undefined = undefined;
+let value: any = 20;   // any = can hold any type (use sparingly)</code></pre>
+</div>
+
+<div class="sec">
+<h3>4. Functions with Types <span class="star">⭐⭐⭐</span></h3>
+<pre><code>// Format: function name(param:type): returnType { }
+
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+// void = no return value
+function hello(): void {
+  console.log("Hello");
+}
+
+// Optional parameter with ?
+function greet(name?: string): void {
+  console.log(name);
+}
+
+// Arrow function
+const add = (a: number, b: number): number => a + b;</code></pre>
+</div>
+
+<div class="sec">
+<h3>5. Arrays &amp; Tuples</h3>
+<pre><code>// Typed array
+let marks: number[] = [90, 80, 85];
+let fruits: string[] = ["Apple", "Mango"];
+
+// Alternative syntax
+let marks: Array&lt;number&gt; = [90, 80];
+
+// Tuple — fixed length, fixed types
+let student: [string, number];
+student = ["Tanvir", 21];</code></pre>
+</div>
+
+<div class="sec">
+<h3>6. Enum <span class="star">⭐⭐</span></h3>
+<p>A fixed set of named constants.</p>
+<pre><code>enum Day {
+  Sunday,
+  Monday,
+  Tuesday,
+  Wednesday
+}
+
+let today = Day.Monday; // today = 1 (index)</code></pre>
+</div>
+
+<div class="sec">
+<h3>7. Interface <span class="star">⭐⭐⭐</span></h3>
+<p>Defines the structure (blueprint) of an object. Enables type checking + reusability.</p>
+<pre><code>interface Student {
+  name: string;
+  age: number;
+  cgpa: number;
+}
+
+// Object must match the interface exactly
+let s: Student = {
+  name: "Tanvir",
+  age: 21,
+  cgpa: 3.91
+};</code></pre>
+<div class="tip">Why use Interface? Defines object structure · improves readability · enables type checking · reusable across the project.</div>
+</div>
+
+<div class="sec">
+<h3>8. Classes &amp; Access Modifiers <span class="star">⭐⭐⭐</span></h3>
+<pre><code>class Student {
+  public name: string;       // accessible everywhere
+  private password: string;  // only inside this class
+  protected salary: number;  // inside class + subclasses
+
+  constructor(name: string, password: string) {
+    this.name = name;
+    this.password = password;
+  }
+}
+
+let s = new Student("Tanvir", "secret123");
+console.log(s.name);      // ✅
+console.log(s.password);  // ❌ Error — private</code></pre>
+
+<table>
+<tr><th>Modifier</th><th>Accessible where</th></tr>
+<tr><td><span class="ic">public</span></td><td>Everywhere (default)</td></tr>
+<tr><td><span class="ic">private</span></td><td>Only inside the class</td></tr>
+<tr><td><span class="ic">protected</span></td><td>Class + subclasses</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>9. Inheritance</h3>
+<pre><code>class Animal {
+  eat() {
+    console.log("Eating");
+  }
+}
+
+class Dog extends Animal {
+  bark() {
+    console.log("Barking");
+  }
+}
+
+let d = new Dog();
+d.eat();   // inherited from Animal
+d.bark();  // own method</code></pre>
+</div>
+
+<div class="sec">
+<h3>10. Generics <span class="star">⭐⭐</span></h3>
+<p>Lets one function work with many data types while preserving type safety.</p>
+<pre><code>// Without generic — loses type info
+function display(data: any) {
+  return data;
+}
+
+// With generic — type is preserved
+function display&lt;T&gt;(data: T): T {
+  return data;
+}
+
+display&lt;number&gt;(42);
+display&lt;string&gt;("Hello");</code></pre>
+</div>
+
+<div class="sec">
+<h3>11. TypeScript in React Native</h3>
+<pre><code>type Props = {
+  title: string;
+  price: number;
+}
+
+function Product(props: Props) {
+  return &lt;Text&gt;{props.title}&lt;/Text&gt;;
+}</code></pre>
+</div>
+
+<div class="sec">
+<h3>12. TypeScript in NestJS</h3>
+<pre><code>class CreateUserDto {
+  name: string;
+  age: number;
+}
+
+@Get()
+findAll(): User[] {
+  return [];
+}</code></pre>
+<div class="info">NestJS uses TypeScript by default. DTOs, interfaces, and classes are all TypeScript features used heavily in NestJS.</div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════ CHEATSHEET ══ -->
+<div id="cheat" class="panel">
+
+<h2>⚡ Quick Cheatsheet — All 3 Chapters</h2>
+
+<div class="sec">
+<h3>Git — one-liner answers</h3>
+<table>
+<tr><th>Topic</th><th>Answer</th></tr>
+<tr><td>What is Git?</td><td>Distributed VCS that tracks source code changes</td></tr>
+<tr><td>What is GitHub?</td><td>Cloud platform that hosts Git repositories</td></tr>
+<tr><td>What is a Commit?</td><td>A snapshot of the project at a point in time</td></tr>
+<tr><td>What is Staging Area?</td><td>Waiting room before commit — files added with <span class="ic">git add</span></td></tr>
+<tr><td>What is Clone?</td><td>Copies a remote repo to your local computer</td></tr>
+<tr><td>What is Push?</td><td>Uploads local commits to the remote repo</td></tr>
+<tr><td>What is Pull?</td><td>Downloads AND merges remote changes into local</td></tr>
+<tr><td>What is Fetch?</td><td>Downloads remote changes WITHOUT merging</td></tr>
+<tr><td>What is a Branch?</td><td>An independent line of development</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>Git — full workflow (exam)</h3>
+<pre><code>git init
+git status
+git add .
+git commit -m "First Commit"
+git push origin main</code></pre>
+</div>
+
+<div class="sec">
+<h3>JavaScript — one-liner answers</h3>
+<table>
+<tr><th>Topic</th><th>Answer</th></tr>
+<tr><td>What is JavaScript?</td><td>Client-side scripting language for dynamic web pages</td></tr>
+<tr><td>What is DOM?</td><td>Interface that represents HTML as objects for JS to access/modify</td></tr>
+<tr><td><span class="ic">==</span> vs <span class="ic">===</span></td><td><span class="ic">==</span> checks value only; <span class="ic">===</span> checks value AND type</td></tr>
+<tr><td>What is an Event?</td><td>User action (click, type, submit) that JS can respond to</td></tr>
+<tr><td>What is a Function?</td><td>Reusable block of code that performs a specific task</td></tr>
+<tr><td>What is an Array?</td><td>Collection of multiple values in a single variable</td></tr>
+<tr><td>What is an Object?</td><td>Collection of key-value pairs representing related data</td></tr>
+<tr><td><span class="ic">let</span> vs <span class="ic">const</span></td><td><span class="ic">let</span> can be reassigned; <span class="ic">const</span> cannot</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>TypeScript — one-liner answers</h3>
+<table>
+<tr><th>Topic</th><th>Answer</th></tr>
+<tr><td>What is TypeScript?</td><td>Superset of JavaScript with static typing, made by Microsoft</td></tr>
+<tr><td>Can browsers run TS?</td><td>No — must compile to JS first using <span class="ic">tsc</span></td></tr>
+<tr><td>What is Type Annotation?</td><td>Specifying the datatype of a variable: <span class="ic">let age: number = 20</span></td></tr>
+<tr><td>What is an Interface?</td><td>Blueprint that defines the structure of an object</td></tr>
+<tr><td>What is Enum?</td><td>Fixed set of named constants</td></tr>
+<tr><td>What is Generic?</td><td>Allows one function to work with multiple types safely</td></tr>
+<tr><td>What is <span class="ic">any</span>?</td><td>Type that accepts any value — disables type checking (use sparingly)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>TypeScript — quick syntax reference</h3>
+<div class="cheat-grid">
+<div class="cheat-box">
+<h4>Variables</h4>
+<pre><code>let age: number = 20;
+let name: string = "x";
+let ok: boolean = true;
+let v: any = "anything";</code></pre>
+</div>
+<div class="cheat-box">
+<h4>Function</h4>
+<pre><code>function add(
+  a: number,
+  b: number
+): number {
+  return a + b;
+}</code></pre>
+</div>
+<div class="cheat-box">
+<h4>Interface</h4>
+<pre><code>interface Student {
+  name: string;
+  age: number;
+}
+let s: Student = {
+  name: "X", age: 21
+};</code></pre>
+</div>
+<div class="cheat-box">
+<h4>Class</h4>
+<pre><code>class Dog {
+  public name: string;
+  private age: number;
+  constructor(n: string) {
+    this.name = n;
+  }
+}</code></pre>
+</div>
+<div class="cheat-box">
+<h4>Array / Tuple</h4>
+<pre><code>let marks: number[] = [90];
+let t: [string, number];
+t = ["X", 21];</code></pre>
+</div>
+<div class="cheat-box">
+<h4>Enum</h4>
+<pre><code>enum Day {
+  Sun, Mon, Tue
+}
+let d = Day.Mon; // 1</code></pre>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>⭐ Exam Priority</h3>
+<table>
+<tr><th>Topic</th><th>Priority</th><th>What to focus on</th></tr>
+<tr><td>Git workflow</td><td>⭐⭐⭐</td><td>4 stages + commands sequence</td></tr>
+<tr><td>Git vs GitHub</td><td>⭐⭐</td><td>2-col comparison table</td></tr>
+<tr><td>JS functions + DOM</td><td>⭐⭐⭐</td><td>Write Save/Recall/Square functions</td></tr>
+<tr><td>JS advantages over HTML</td><td>⭐⭐⭐</td><td>6-point comparison table</td></tr>
+<tr><td>JS events + onclick</td><td>⭐⭐⭐</td><td>HTML binding + function body</td></tr>
+<tr><td>TS type annotation</td><td>⭐⭐⭐</td><td><span class="ic">let x: number = 0</span> syntax</td></tr>
+<tr><td>TS interfaces</td><td>⭐⭐⭐</td><td>Define + create object from it</td></tr>
+<tr><td>TS functions with types</td><td>⭐⭐⭐</td><td>Param types + return type</td></tr>
+<tr><td>TS classes + access modifiers</td><td>⭐⭐</td><td>public / private / protected</td></tr>
+<tr><td>JS vs TS</td><td>⭐⭐</td><td>Comparison table</td></tr>
+</table>
+</div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

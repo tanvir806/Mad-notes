@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Exam Solutions</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 8px;
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --surface-3: #252d3a;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --bg-accent: rgba(56,139,253,0.10);
+  --border-accent: rgba(56,139,253,0.30);
+  --text-accent: #79c0ff;
+  --bg-success: rgba(46,160,67,0.10);
+  --border-success: rgba(46,160,67,0.30);
+  --text-success: #7ee787;
+  --bg-warning: rgba(187,128,9,0.10);
+  --border-warning: rgba(187,128,9,0.30);
+  --text-warning: #e3b341;
+  --bg-danger: rgba(248,81,73,0.12);
+  --border-danger: rgba(248,81,73,0.30);
+  --text-danger: #ff7b72;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
+body { padding: 1rem 1.25rem 3rem; max-width: 900px; margin: 0 auto; }
+.home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); text-decoration: none; margin-bottom: 1.1rem; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface-1); transition: color 0.15s, border-color 0.15s; }
+.home-link:hover { color: var(--text-accent); border-color: var(--border-accent); }
+</style>
+</head>
+<body>
+<a class="home-link" href="index.html">← Home</a>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary)}
+.wrap{padding:0.5rem 0 2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;position:sticky;top:0;background:var(--surface-0);padding:0.5rem 0;z-index:10;border-bottom:0.5px solid var(--border)}
+.tab{padding:6px 14px;border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer;font-size:12.5px;color:var(--text-secondary);background:var(--surface-1)}
+.tab:hover{background:var(--surface-2)}
+.tab.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.panel{display:none}.panel.active{display:block;padding-top:0.75rem}
+h3{font-size:14px;font-weight:500;margin:1.1rem 0 0.35rem;color:var(--text-primary)}
+p,li{font-size:13px;line-height:1.7;color:var(--text-secondary)}
+ul{padding-left:1.1rem;margin-bottom:0.6rem}
+li{margin-bottom:2px}
+pre{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;margin:0.6rem 0 1rem}
+code{font-family:var(--font-mono);font-size:11.5px;color:var(--text-primary)}
+.tip{background:var(--bg-success);border:0.5px solid var(--border-success);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-success)}
+.info{background:var(--bg-accent);border:0.5px solid var(--border-accent);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-accent)}
+.warn{background:var(--bg-warning);border:0.5px solid var(--border-warning);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-warning)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0.7rem 0 1rem}
+th{text-align:left;padding:6px 10px;background:var(--surface-1);font-weight:500;border-bottom:0.5px solid var(--border-strong);color:var(--text-primary)}
+td{padding:6px 10px;border-bottom:0.5px solid var(--border);color:var(--text-secondary);vertical-align:top}
+.qb{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;margin-right:6px;margin-bottom:8px;background:var(--bg-danger);color:var(--text-danger);border:0.5px solid var(--border-danger)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0.7rem 0}
+.box{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:0.75rem 0.9rem}
+.box h4{font-size:12.5px;font-weight:500;margin-bottom:5px;color:var(--text-primary)}
+.box p,.box li{font-size:12px}
+.sec{margin-bottom:1.3rem}
+</style>
+<div class="wrap">
+<div class="tabs">
+  <button class="tab active" onclick="show('q1')">Q1 — Reminder App</button>
+  <button class="tab" onclick="show('q2')">Q2 — E-Commerce Backend</button>
+  <button class="tab" onclick="show('q3')">Q3 — Register Screen</button>
+</div>
+
+<!-- Q1 -->
+<div id="q1" class="panel active">
+
+<div class="sec">
+<p><span class="qb">Q1a — 4 marks</span> reminderList + add logic</p>
+
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">app.js / app.ts</p>
+<pre><code>const [currentReminder, setCurrentReminder] = useState({ title: '', date: '' });
+const [reminderList, setReminderList] = useState([]);
+
+const addReminder = () => {
+  setReminderList([...reminderList, currentReminder]);
+  setCurrentReminder({ title: '', date: '' }); // clear after adding
+};</code></pre>
+
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">ReminderScreen.js — inputs + button</p>
+<pre><code>const ReminderScreen = ({ currentReminder, setCurrentReminder, addReminder }) => (
+  &lt;View&gt;
+    &lt;TextInput
+      placeholder="Title"
+      value={currentReminder.title}
+      onChangeText={(text) =&gt; setCurrentReminder({ ...currentReminder, title: text })}
+    /&gt;
+    &lt;TextInput
+      placeholder="Date"
+      value={currentReminder.date}
+      onChangeText={(text) =&gt; setCurrentReminder({ ...currentReminder, date: text })}
+    /&gt;
+    &lt;TouchableOpacity onPress={addReminder}&gt;
+      &lt;Text&gt;Add Reminder&lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+  &lt;/View&gt;
+);</code></pre>
+
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">ReminderListScreen.js — display list</p>
+<pre><code>const ReminderListScreen = ({ reminderList }) => (
+  &lt;FlatList
+    data={reminderList}
+    keyExtractor={(_, index) =&gt; index.toString()}
+    renderItem={({ item }) =&gt; (
+      &lt;View&gt;
+        &lt;Text&gt;{item.title}&lt;/Text&gt;
+        &lt;Text&gt;{item.date}&lt;/Text&gt;
+      &lt;/View&gt;
+    )}
+  /&gt;
+);</code></pre>
+<div class="tip">State lives in app.js. <code>addReminder</code> and <code>reminderList</code> are passed as props to the child screens.</div>
+</div>
+
+<div class="sec">
+<p><span class="qb">Q1b — 3 marks</span> Delete a reminder + UI update</p>
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">app.js — add deleteReminder</p>
+<pre><code>const deleteReminder = (index) => {
+  const updated = reminderList.filter((_, i) => i !== index);
+  setReminderList(updated); // UI auto-updates
+};</code></pre>
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">ReminderListScreen.js — add delete button</p>
+<pre><code>const ReminderListScreen = ({ reminderList, deleteReminder }) => (
+  &lt;FlatList
+    data={reminderList}
+    keyExtractor={(_, index) =&gt; index.toString()}
+    renderItem={({ item, index }) =&gt; (
+      &lt;View&gt;
+        &lt;Text&gt;{item.title}&lt;/Text&gt;
+        &lt;Text&gt;{item.date}&lt;/Text&gt;
+        &lt;TouchableOpacity onPress={() =&gt; deleteReminder(index)}&gt;
+          &lt;Text&gt;Delete&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/View&gt;
+    )}
+  /&gt;
+);</code></pre>
+<div class="info"><code>filter()</code> returns a NEW array without the deleted item. Calling <code>setReminderList</code> triggers React to re-render the list automatically.</div>
+</div>
+
+<div class="sec">
+<p><span class="qb">Q1c — 3 marks</span> app.js vs app.ts — compare and preference</p>
+<div class="vs">
+<div class="box">
+<h4>app.js (JavaScript)</h4>
+<ul>
+<li>No type annotations</li>
+<li>Less code to write</li>
+<li>Errors caught at runtime only</li>
+<li>Good for small/quick projects</li>
+</ul>
+</div>
+<div class="box">
+<h4>app.ts (TypeScript)</h4>
+<ul>
+<li>Type annotations: <code>string</code>, <code>number</code></li>
+<li>Errors caught at compile time</li>
+<li>Better autocomplete in IDE</li>
+<li>Safer for larger projects</li>
+</ul>
+</div>
+</div>
+<p><strong>Preference: app.ts</strong> — the reminder has a defined shape <code>{ title: string, date: string }</code>. TypeScript enforces this and catches mistakes early:</p>
+<pre><code>interface Reminder { title: string; date: string; }
+const [reminderList, setReminderList] = useState&lt;Reminder[]&gt;([]);</code></pre>
+</div>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="panel">
+
+<div class="sec">
+<p><span class="qb">Q2a — 4 marks</span> Loyalty program — architecture, storage, which project calls the API</p>
+
+<h3>Where to call the payment API</h3>
+<p><strong>Backend only.</strong> Never call it from the frontend — the API key must stay secret, and all business logic (loyalty calculation) belongs in the backend.</p>
+
+<h3>Architecture flow (diagram)</h3>
+<pre><code>User places order (React Native app)
+        ↓  POST /orders
+  NestJS Backend
+        ↓
+  Calls paymentgateway.com API → gets payment amount + details
+        ↓
+  Saves order + amount to MySQL (orders table)
+        ↓
+  Monthly Cron Job runs on 1st of every month:
+    → Query orders table: GROUP BY user_id, SUM(amount), last 30 days
+    → Pick top 5
+    → Save voucher to loyalty_vouchers table
+    → Send voucher to user (email / push notification)</code></pre>
+
+<h3>Database tables needed</h3>
+<table>
+<tr><th>Table</th><th>Columns</th><th>Purpose</th></tr>
+<tr><td><code>orders</code></td><td>id, user_id, amount, created_at</td><td>Stores every order with payment amount from API</td></tr>
+<tr><td><code>loyalty_vouchers</code></td><td>id, user_id, voucher_code, month, issued_at</td><td>Stores vouchers issued to top 5 spenders</td></tr>
+</table>
+<div class="tip">The third-party API only gives you the payment amount per transaction. You save that to your own <code>orders</code> table each time. At month-end, you query YOUR table — no need to call the API again for loyalty.</div>
+</div>
+
+<div class="sec">
+<p><span class="qb">Q2b — 4 marks</span> Function to receive an order and save to MySQL — HTTP method?</p>
+<p><strong>HTTP Method: POST</strong> — creating a new resource (order) always uses POST.</p>
+
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">orders.controller.ts</p>
+<pre><code>import { Controller, Post, Body } from '@nestjs/common';
+import { OrdersService } from './orders.service';
+
+@Controller('orders')
+export class OrdersController {
+  constructor(private readonly ordersService: OrdersService) {}
+
+  @Post()   // POST /orders
+  create(@Body() body: { user_id: number; product_id: number; amount: number }) {
+    return this.ordersService.create(body);
+  }
+}</code></pre>
+
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:4px">orders.service.ts</p>
+<pre><code>import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Order } from './order.entity';
+
+@Injectable()
+export class OrdersService {
+  constructor(
+    @InjectRepository(Order)
+    private orderRepo: Repository&lt;Order&gt;
+  ) {}
+
+  async create(data: { user_id: number; product_id: number; amount: number }) {
+    const order = this.orderRepo.create({ ...data, status: 'pending' });
+    return this.orderRepo.save(order); // saves to MySQL
+  }
+}</code></pre>
+</div>
+
+<div class="sec">
+<p><span class="qb">Q2c — 2 marks</span> Role of useState in React</p>
+<p><code>useState</code> is a hook that stores data inside a component. When the data changes, React automatically re-renders the component to show the updated UI. Without it, changing a plain variable does nothing to the screen.</p>
+<pre><code>const [count, setCount] = useState(0);
+// count = current value (read)
+// setCount(1) = update + triggers re-render</code></pre>
+</div>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="panel">
+
+<div class="sec">
+<p><span class="qb">Q3a — 4 marks</span> RegisterScreen — input fields + onClick sending to POST /reg</p>
+<pre><code>import React, { useState } from 'react';
+import { View, TextInput, TouchableOpacity, Text, Alert } from 'react-native';
+
+const RegisterScreen = () => {
+  const [name, setName]         = useState('');
+  const [email, setEmail]       = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleRegister = async () => {
+    const response = await fetch('https://www.myonlinestore.com/api/reg', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password }),
+    });
+
+    if (response.ok) {
+      Alert.alert('Success', 'Registered successfully!');
+    } else {
+      Alert.alert('Error', 'Registration failed');
+    }
+  };
+
+  return (
+    &lt;View&gt;
+      &lt;TextInput placeholder="Name"     value={name}     onChangeText={setName} /&gt;
+      &lt;TextInput placeholder="Email"    value={email}    onChangeText={setEmail}    autoCapitalize="none" /&gt;
+      &lt;TextInput placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry /&gt;
+
+      &lt;TouchableOpacity onPress={handleRegister}&gt;
+        &lt;Text&gt;Register&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};</code></pre>
+</div>
+
+<div class="sec">
+<p><span class="qb">Q3b — 4 marks</span> Why POST only? Can another method be used? Pros/cons?</p>
+<h3>Why POST is correct</h3>
+<ul>
+<li>POST sends data in the <strong>request body</strong> — password is never exposed in the URL</li>
+<li>POST is for <strong>creating</strong> a new resource (new user account) — semantically correct</li>
+<li>POST is not cached or stored in browser history</li>
+</ul>
+<h3>Other methods — pros and cons</h3>
+<table>
+<tr><th>Method</th><th>Works?</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><strong>POST</strong></td><td>✅ Correct</td><td>Body hidden, not cached, correct semantic</td><td>None</td></tr>
+<tr><td><strong>GET</strong></td><td>⚠️ Technically</td><td>Easy to test in browser</td><td>Password exposed in URL, saved in browser history and server logs — serious security risk</td></tr>
+<tr><td><strong>PUT</strong></td><td>⚠️ Possible</td><td>Body is hidden like POST</td><td>PUT means "replace existing" — wrong semantic for registration. Registering same email twice should fail, not replace.</td></tr>
+<tr><td><strong>PATCH</strong></td><td>❌ Wrong</td><td>None</td><td>PATCH means partial update of an existing resource — not creation</td></tr>
+</table>
+<div class="warn">Never use GET for registration. Password in the URL = visible in server logs, browser history, and network proxies.</div>
+</div>
+
+<div class="sec">
+<p><span class="qb">Q3c — 2 marks</span> State vs Props in React</p>
+<table>
+<tr><th>Aspect</th><th>State</th><th>Props</th></tr>
+<tr><td>Definition</td><td>Data managed inside the component</td><td>Data passed from parent to child</td></tr>
+<tr><td>Who controls it</td><td>The component itself</td><td>The parent component</td></tr>
+<tr><td>Mutable?</td><td>Yes — use setState/useState setter</td><td>No — read-only inside child</td></tr>
+<tr><td>Triggers re-render?</td><td>Yes, when updated</td><td>Yes, when parent re-renders</td></tr>
+<tr><td>Example</td><td><code>const [email, setEmail] = useState('')</code></td><td><code>&lt;Screen onSuccess={fn} /&gt;</code></td></tr>
+</table>
+</div>
+</div>
+
+</div>
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

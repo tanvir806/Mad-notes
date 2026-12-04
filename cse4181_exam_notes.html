@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 4181 — Exam Notes</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 8px;
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --surface-3: #252d3a;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --bg-accent: rgba(56,139,253,0.10);
+  --border-accent: rgba(56,139,253,0.30);
+  --text-accent: #79c0ff;
+  --bg-success: rgba(46,160,67,0.10);
+  --border-success: rgba(46,160,67,0.30);
+  --text-success: #7ee787;
+  --bg-warning: rgba(187,128,9,0.10);
+  --border-warning: rgba(187,128,9,0.30);
+  --text-warning: #e3b341;
+  --bg-danger: rgba(248,81,73,0.12);
+  --border-danger: rgba(248,81,73,0.30);
+  --text-danger: #ff7b72;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
+body { padding: 1rem 1.25rem 3rem; max-width: 900px; margin: 0 auto; }
+.home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); text-decoration: none; margin-bottom: 1.1rem; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface-1); transition: color 0.15s, border-color 0.15s; }
+.home-link:hover { color: var(--text-accent); border-color: var(--border-accent); }
+</style>
+</head>
+<body>
+<a class="home-link" href="index.html">← Home</a>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary)}
+.wrap{padding:0.5rem 0 2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.tab{padding:6px 13px;border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer;font-size:13px;color:var(--text-secondary);background:var(--surface-1)}
+.tab:hover{background:var(--surface-2);color:var(--text-primary)}
+.tab.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.panel{display:none}.panel.active{display:block}
+h2{font-size:18px;font-weight:500;margin-bottom:1rem}
+h3{font-size:14px;font-weight:500;margin:1.1rem 0 0.35rem;color:var(--text-primary)}
+p,li{font-size:13px;line-height:1.7;color:var(--text-secondary)}
+ul{padding-left:1.1rem;margin-bottom:0.5rem}
+li{margin-bottom:1px}
+pre{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px;overflow-x:auto;margin:0.6rem 0}
+code{font-family:var(--font-mono);font-size:12px;color:var(--text-primary)}
+.qbadge{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;margin-right:5px;background:var(--bg-danger);color:var(--text-danger);border:0.5px solid var(--border-danger)}
+.nbadge{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;margin-right:5px;background:var(--bg-success);color:var(--text-success);border:0.5px solid var(--border-success)}
+.tip{background:var(--bg-accent);border:0.5px solid var(--border-accent);border-radius:var(--radius);padding:9px 13px;margin:0.6rem 0;font-size:12.5px;color:var(--text-accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0.6rem 0}
+.card{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:0.7rem 0.9rem}
+.card h4{font-size:12.5px;font-weight:500;margin-bottom:4px}
+.card p{font-size:12px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0.6rem 0}
+th{text-align:left;padding:5px 9px;background:var(--surface-1);font-weight:500;border-bottom:0.5px solid var(--border-strong)}
+td{padding:5px 9px;border-bottom:0.5px solid var(--border);color:var(--text-secondary);vertical-align:top}
+.marks{font-size:11px;color:var(--text-muted);float:right;font-weight:400}
+.sec{margin-bottom:1.2rem}
+</style>
+<div class="wrap">
+<h2>CSE 4181 — exam notes <span style="font-size:13px;font-weight:400;color:var(--text-muted)">(based on Summer 2025 final)</span></h2>
+
+<div class="tabs">
+<button class="tab active" onclick="show('q1')">Q1 — Ionic/JS</button>
+<button class="tab" onclick="show('q2')">Q2 — NestJS + RN + Git</button>
+<button class="tab" onclick="show('q3')">Q3 — React Components</button>
+<button class="tab" onclick="show('cheat')">Quick cheatsheet</button>
+</div>
+
+<div id="q1" class="panel active">
+<div class="sec">
+<p><span class="qbadge">Q1a — 4 marks</span> OnAction functions for R (Recall) and S (Save)</p>
+<p>This is an Ionic-style app. The variables <code>disp_val</code> and <code>saved_val</code> live in <code>app.js/app.ts</code>.</p>
+<pre><code>// app.js / app.ts
+
+let disp_val = "0";
+let saved_val = "";
+
+function onClickS() {
+  saved_val = disp_val;
+  console.log("Saved:", saved_val);
+}
+
+function onClickR() {
+  disp_val = saved_val;
+  document.getElementById("display").innerText = disp_val;
+}</code></pre>
+<p>In <code>calculator.html</code>, wire the buttons:</p>
+<pre><code>&lt;button onclick="onClickS()"&gt;S&lt;/button&gt;
+&lt;button onclick="onClickR()"&gt;R&lt;/button&gt;</code></pre>
+</div>
+
+<div class="sec">
+<p><span class="qbadge">Q1b — 4 marks</span> Add a square button — only the new code, mention file</p>
+<p>File: <code>calculator.html</code> — add the button:</p>
+<pre><code>&lt;button onclick="onClickSquare()"&gt;x²&lt;/button&gt;</code></pre>
+<p>File: <code>app.js</code> — add the function:</p>
+<pre><code>function onClickSquare() {
+  disp_val = String(parseFloat(disp_val) ** 2);
+  document.getElementById("display").innerText = disp_val;
+}</code></pre>
+<div class="tip">No CSS changes needed — same button style applies automatically.</div>
+</div>
+
+<div class="sec">
+<p><span class="qbadge">Q1c — 2 marks</span> Advantages of JavaScript over pure HTML</p>
+<ul>
+<li>HTML is static — JS makes pages dynamic (respond to user actions without reload)</li>
+<li>JS can manipulate the DOM in real-time (update display without reloading)</li>
+<li>Logic, calculations, and validation can run in the browser (no server round-trip)</li>
+<li>Event handling — onclick, onchange, onsubmit etc. are JS capabilities</li>
+<li>Can store data temporarily in variables/localStorage</li>
+<li>Enables reusable functions (like <code>onClickS</code>, <code>onClickR</code>) instead of repeating markup</li>
+</ul>
+</div>
+</div>
+
+<div id="q2" class="panel">
+<div class="sec">
+<p><span class="qbadge">Q2a — 4 marks</span> NestJS GET API — Marketplace feed</p>
+<p>This fetches from <code>https://googlemapapi.com/marketplace/{location}</code> and exposes it to the React Native frontend.</p>
+<pre><code>// marketplace.controller.ts
+import { Controller, Get, Param } from '@nestjs/common';
+import { MarketplaceService } from './marketplace.service';
+
+@Controller('marketplace')
+export class MarketplaceController {
+  constructor(private readonly marketplaceService: MarketplaceService) {}
+
+  @Get(':location')
+  getMarketplace(@Param('location') location: string) {
+    return this.marketplaceService.fetchMarketplace(location);
+  }
+}</code></pre>
+<pre><code>// marketplace.service.ts
+import { Injectable } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { firstValueFrom } from 'rxjs';
+
+@Injectable()
+export class MarketplaceService {
+  constructor(private readonly httpService: HttpService) {}
+
+  async fetchMarketplace(location: string) {
+    const url = `https://googlemapapi.com/marketplace/${location}`;
+    const { data } = await firstValueFrom(this.httpService.get(url));
+    return data;
+  }
+}</code></pre>
+<div class="tip">Call from React Native: <code>fetch('https://your-backend.com/marketplace/dhaka')</code></div>
+</div>
+
+<div class="sec">
+<p><span class="qbadge">Q2b — 4 marks</span> Custom Hook in React / React Native</p>
+<p>A custom hook is a JS function whose name starts with <code>use</code> and that calls other hooks internally. It lets you reuse stateful logic across components.</p>
+<pre><code>// useMarketplace.js  (custom hook)
+import { useState, useEffect } from 'react';
+
+const useMarketplace = (location) => {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    setLoading(true);
+    fetch(`https://your-backend.com/marketplace/${location}`)
+      .then(res => res.json())
+      .then(json => {
+        setData(json);
+        setLoading(false);
+      })
+      .catch(err => {
+        setError(err);
+        setLoading(false);
+      });
+  }, [location]);
+
+  return { data, loading, error };
+};
+
+export default useMarketplace;</code></pre>
+<p>Usage in a component:</p>
+<pre><code>import useMarketplace from './useMarketplace';
+
+const FeedScreen = () => {
+  const { data, loading, error } = useMarketplace('dhaka');
+
+  if (loading) return &lt;ActivityIndicator /&gt;;
+  if (error) return &lt;Text&gt;Error loading feed&lt;/Text&gt;;
+
+  return (
+    &lt;FlatList
+      data={data}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => &lt;Text&gt;{item.name}&lt;/Text&gt;}
+    /&gt;
+  );
+};</code></pre>
+<div class="tip">Rules of hooks: only call hooks at the top level, only call hooks inside React functions — these apply to custom hooks too.</div>
+</div>
+
+<div class="sec">
+<p><span class="qbadge">Q2c — 2 marks</span> Git commit commands</p>
+<pre><code>git add marketplace.controller.ts marketplace.service.ts
+git add useMarketplace.js FeedScreen.js
+git commit -m "feat: add marketplace feed API and custom hook"
+git push origin main</code></pre>
+<p>Or to stage everything at once:</p>
+<pre><code>git add .
+git commit -m "feat: marketplace feed — NestJS GET API and useMarketplace hook"
+git push origin main</code></pre>
+</div>
+</div>
+
+<div id="q3" class="panel">
+<div class="sec">
+<p><span class="qbadge">Q3a — 3 marks</span> Difference between Props and State</p>
+<table>
+<tr><th>Aspect</th><th>Props</th><th>State</th></tr>
+<tr><td>Definition</td><td>Data passed from parent to child</td><td>Data managed inside the component itself</td></tr>
+<tr><td>Mutability</td><td>Immutable — read-only inside child</td><td>Mutable — updated with setState/useState</td></tr>
+<tr><td>Who controls it</td><td>Parent component</td><td>The component itself</td></tr>
+<tr><td>Triggers re-render?</td><td>Yes, when parent re-renders</td><td>Yes, when setState/useState is called</td></tr>
+<tr><td>Example</td><td><code>&lt;Card title="News" /&gt;</code></td><td><code>const [liked, setLiked] = useState(false)</code></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<p><span class="qbadge">Q3b — 4 marks</span> Reusable NewsCard component (Component X)</p>
+<p>From Figure 2: card is 105px wide, image is 60px tall, text below it, "Read More" link. Props: <code>headerText</code>, <code>imageSource</code>, <code>readMoreLink</code>.</p>
+<pre><code>// NewsCard.js — reusable component X
+import React from 'react';
+import {
+  View, Text, Image, TouchableOpacity,
+  StyleSheet, Linking
+} from 'react-native';
+
+const NewsCard = ({ headerText, imageSource, readMoreLink }) => {
+  return (
+    &lt;View style={styles.card}&gt;
+      &lt;Image
+        source={{ uri: imageSource }}
+        style={styles.image}
+      /&gt;
+      &lt;Text style={styles.header} numberOfLines={2}&gt;
+        {headerText}
+      &lt;/Text&gt;
+      &lt;TouchableOpacity onPress={() => Linking.openURL(readMoreLink)}&gt;
+        &lt;Text style={styles.readMore}&gt;Read More...&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};
+
+export default NewsCard;
+
+const styles = StyleSheet.create({
+  card: {
+    width: 105,
+    marginRight: 8,
+  },
+  image: {
+    width: 105,
+    height: 60,
+    borderRadius: 4,
+  },
+  header: {
+    fontSize: 11,
+    color: '#fff',
+    marginTop: 4,
+  },
+  readMore: {
+    fontSize: 10,
+    color: '#adf',
+    marginTop: 2,
+  },
+});</code></pre>
+<p>Usage:</p>
+<pre><code>&lt;NewsCard
+  headerText="Romanian president expresses support for Ukraine's EU bid."
+  imageSource="https://example.com/img1.jpg"
+  readMoreLink="https://newssite.com/article/1"
+/&gt;</code></pre>
+</div>
+
+<div class="sec">
+<p><span class="qbadge">Q3c — 3 marks</span> Component Y — where useState is used and why</p>
+<p>Component Y is the weather/location header card (showing "Bucharest, Romania", date, and temperature). From Figure 1 & 2, it shows dynamic real-time data — so <code>useState</code> is needed in at least these places:</p>
+<div class="grid2">
+<div class="card"><h4>Location state</h4><p><code>const [location, setLocation] = useState('')</code> — stores the city name fetched from geolocation API. Needed because it's async and updates after component mounts.</p></div>
+<div class="card"><h4>Temperature state</h4><p><code>const [temp, setTemp] = useState(null)</code> — weather data fetched from an API. Changes when location changes.</p></div>
+</div>
+<p>Why are they necessary? Because these values:</p>
+<ul>
+<li>Are not known at render time (they come from APIs)</li>
+<li>Change over time (user moves, weather updates)</li>
+<li>Must trigger a UI re-render when they change — only <code>useState</code> (or <code>setState</code>) causes React to re-render the component</li>
+<li>Plain variables don't cause re-renders — that's the key reason</li>
+</ul>
+<pre><code>// Component Y skeleton
+import React, { useState, useEffect } from 'react';
+import { View, Text } from 'react-native';
+
+const WeatherHeader = () => {
+  const [location, setLocation] = useState('');
+  const [temp, setTemp] = useState(null);
+  const [date, setDate] = useState('');
+
+  useEffect(() => {
+    // fetch location and weather from API
+    setLocation('Bucharest, Romania');
+    setDate('20 June 2022');
+    setTemp(22);
+  }, []);
+
+  return (
+    &lt;View style={{ height: 36 }}&gt;
+      &lt;Text&gt;{location}&lt;/Text&gt;
+      &lt;Text&gt;{date}&lt;/Text&gt;
+      &lt;Text&gt;{temp}°&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};</code></pre>
+</div>
+</div>
+
+<div id="cheat" class="panel">
+<div class="sec">
+<h3>All exam topics at a glance</h3>
+<table>
+<tr><th>Topic</th><th>Key point to remember</th><th>Marks</th></tr>
+<tr><td>onAction R & S</td><td><code>saved_val = disp_val</code> for S; <code>disp_val = saved_val</code> then update DOM for R</td><td>4</td></tr>
+<tr><td>Add square button</td><td>Add button in HTML, add <code>disp_val = disp_val ** 2</code> function in app.js</td><td>4</td></tr>
+<tr><td>JS vs HTML</td><td>Dynamic, DOM manipulation, event handling, logic, no reload needed</td><td>2</td></tr>
+<tr><td>NestJS GET API</td><td><code>@Get(':location')</code> in controller + HttpService.get() in service</td><td>4</td></tr>
+<tr><td>Custom hook</td><td>Function starting with <code>use</code>, calls useState/useEffect, returns data/loading/error</td><td>4</td></tr>
+<tr><td>Git commit</td><td><code>git add . → git commit -m "msg" → git push</code></td><td>2</td></tr>
+<tr><td>Props vs State</td><td>Props = immutable, from parent. State = mutable, internal, causes re-render</td><td>3</td></tr>
+<tr><td>Reusable component</td><td>Functional component, receive headerText/imageSource/readMoreLink as props</td><td>4</td></tr>
+<tr><td>useState in Y</td><td>location, temp, date — all async API data that must trigger re-render</td><td>3</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h3>Custom hook — one-line rule</h3>
+<p>A custom hook is just a function that starts with <code>use</code> and contains <code>useState</code>/<code>useEffect</code> inside. It extracts reusable logic out of components.</p>
+</div>
+
+<div class="sec">
+<h3>NestJS API structure to memorize</h3>
+<pre><code>@Controller('route')        ← controller
+  @Get(':param')            ← HTTP method + path
+  method(@Param('param'))   ← extract URL param
+    → calls service         ← service does actual fetch/DB work</code></pre>
+</div>
+
+<div class="sec">
+<h3>useState — why plain variables don't work</h3>
+<pre><code>// WRONG — changing this does NOT re-render the component
+let count = 0;
+count = count + 1;  // UI stays the same
+
+// CORRECT — setState tells React to re-render
+const [count, setCount] = useState(0);
+setCount(count + 1);  // UI updates</code></pre>
+</div>
+
+<div class="sec">
+<h3>Reusable component — template</h3>
+<pre><code>const MyComponent = ({ prop1, prop2, prop3 }) => {
+  return (
+    &lt;View&gt;
+      &lt;Image source={{ uri: prop2 }} /&gt;
+      &lt;Text&gt;{prop1}&lt;/Text&gt;
+      &lt;TouchableOpacity onPress={() => Linking.openURL(prop3)}&gt;
+        &lt;Text&gt;Read More&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};</code></pre>
+</div>
+</div>
+
+</div>
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
