@@ -5,96 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Tanvir Ahmad (ID: 0112230702)">
 <title>Tanvir Ahmad's Exam Notes</title>
-<style>
-:root {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-  --radius: 10px;
-  --bg: #0f1117;
-  --surface-0: #0f1117;
-  --surface-1: #161b22;
-  --surface-2: #1e2631;
-  --border: rgba(255,255,255,0.08);
-  --border-strong: rgba(255,255,255,0.14);
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted: #6e7681;
-  --bg-accent: rgba(56,139,253,0.10);
-  --border-accent: rgba(56,139,253,0.35);
-  --text-accent: #79c0ff;
-  --bg-success: rgba(46,160,67,0.10);
-  --border-success: rgba(46,160,67,0.30);
-  --text-success: #7ee787;
-  --bg-warning: rgba(187,128,9,0.10);
-  --border-warning: rgba(187,128,9,0.30);
-  --text-warning: #e3b341;
-  --bg-danger: rgba(248,81,73,0.12);
-  --border-danger: rgba(248,81,73,0.30);
-  --text-danger: #ff7b72;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
-body { padding: 2rem 1.25rem 4rem; max-width: 720px; margin: 0 auto; }
-
-/* header */
-.header { margin-bottom: 2.5rem; }
-.header h1 { font-size: 22px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-.header p  { font-size: 13px; color: var(--text-muted); }
-.badge {
-  display: inline-block; font-size: 10px; font-weight: 600;
-  padding: 2px 8px; border-radius: 20px; margin-left: 8px;
-  vertical-align: middle; letter-spacing: 0.03em;
-}
-.badge-blue   { background: var(--bg-accent);   border: 0.5px solid var(--border-accent);   color: var(--text-accent); }
-.badge-green  { background: var(--bg-success);  border: 0.5px solid var(--border-success);  color: var(--text-success); }
-.badge-yellow { background: var(--bg-warning);  border: 0.5px solid var(--border-warning);  color: var(--text-warning); }
-.badge-red    { background: var(--bg-danger);   border: 0.5px solid var(--border-danger);   color: var(--text-danger); }
-
-/* section label */
-.section-label {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-  color: var(--text-muted); text-transform: uppercase;
-  margin-bottom: 0.65rem; margin-top: 2rem;
-}
-
-/* cards */
-.cards { display: flex; flex-direction: column; gap: 10px; }
-.card {
-  display: block; text-decoration: none;
-  background: var(--surface-1);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
-  transition: border-color 0.15s, background 0.15s, transform 0.12s;
-  cursor: pointer;
-}
-.card:hover {
-  background: var(--surface-2);
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-}
-.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.card-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
-.card-arrow { font-size: 14px; color: var(--text-muted); }
-.card:hover .card-arrow { color: var(--text-accent); }
-.card-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
-.card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-.tag {
-  font-size: 10.5px; padding: 2px 7px; border-radius: 20px;
-  border: 0.5px solid var(--border); color: var(--text-muted);
-  background: var(--surface-2); font-family: var(--font-mono);
-}
-
-/* divider */
-hr { border: none; border-top: 0.5px solid var(--border); margin: 2rem 0; }
-
-/* footer */
-.footer { margin-top: 3rem; font-size: 11.5px; color: var(--text-muted); text-align: center; line-height: 1.8; }
-.footer a { color: var(--text-accent); text-decoration: none; }
-.footer a:hover { text-decoration: underline; }
-</style>
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body class="home-page">
 
 <div class="header">
   <h1>📚 Exam Notes <span class="badge badge-blue">UIU · CSE</span></h1>

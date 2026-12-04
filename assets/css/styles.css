@@ -1,0 +1,530 @@
+/* ═══════════════════════════════════════════════════════════════
+   CSE 4181 — Mobile Application Development Study Notes
+   Shared Design Tokens & Stylesheet
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --radius: 8px;
+  --radius-lg: 10px;
+
+  /* Dark theme palette (default) */
+  --bg: #0f1117;
+  --surface-0: #0f1117;
+  --surface-1: #161b22;
+  --surface-2: #1e2631;
+  --surface-3: #252d3a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+
+  --bg-accent: rgba(56, 139, 253, 0.10);
+  --border-accent: rgba(56, 139, 253, 0.35);
+  --text-accent: #79c0ff;
+
+  --bg-success: rgba(46, 160, 67, 0.10);
+  --border-success: rgba(46, 160, 67, 0.30);
+  --text-success: #7ee787;
+
+  --bg-warning: rgba(187, 128, 9, 0.10);
+  --border-warning: rgba(187, 128, 9, 0.30);
+  --text-warning: #e3b341;
+
+  --bg-danger: rgba(248, 81, 73, 0.12);
+  --border-danger: rgba(248, 81, 73, 0.30);
+  --text-danger: #ff7b72;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+body {
+  padding: 1rem 1.25rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+body.home-page {
+  padding: 2rem 1.25rem 4rem;
+  max-width: 720px;
+}
+
+/* ── Home Page ────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+  letter-spacing: 0.03em;
+}
+
+.badge-blue   { background: var(--bg-accent);  border: 0.5px solid var(--border-accent);  color: var(--text-accent); }
+.badge-green  { background: var(--bg-success); border: 0.5px solid var(--border-success); color: var(--text-success); }
+.badge-yellow { background: var(--bg-warning); border: 0.5px solid var(--border-warning); color: var(--text-warning); }
+.badge-red    { background: var(--bg-danger);  border: 0.5px solid var(--border-danger);  color: var(--text-danger); }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  margin-top: 2rem;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-page .card {
+  display: block;
+  text-decoration: none;
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  cursor: pointer;
+}
+
+.home-page .card:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.card-arrow {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.home-page .card:hover .card-arrow {
+  color: var(--text-accent);
+}
+
+.card-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border);
+  color: var(--text-muted);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+}
+
+hr {
+  border: none;
+  border-top: 0.5px solid var(--border);
+  margin: 2rem 0;
+}
+
+.footer {
+  margin-top: 3rem;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.footer a {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Note Pages Navigation & Tabs ─────────────────────────────── */
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 1.1rem;
+  padding: 4px 10px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.home-link:hover {
+  color: var(--text-accent);
+  border-color: var(--border-accent);
+}
+
+.wrap {
+  padding: 0.5rem 0 2rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+  position: sticky;
+  top: 0;
+  background: var(--surface-0);
+  padding: 0.5rem 0;
+  z-index: 10;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.tab {
+  padding: 6px 13px;
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.tab.active {
+  background: var(--bg-accent);
+  color: var(--text-accent);
+  border-color: var(--border-accent);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+  padding-top: 0.75rem;
+}
+
+/* ── Typography & Sections ────────────────────────────────────── */
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 1.1rem 0 0.35rem;
+  color: var(--text-primary);
+}
+
+p,
+li {
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+ul,
+ol {
+  padding-left: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+li {
+  margin-bottom: 2px;
+}
+
+strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.sec {
+  margin-bottom: 1.3rem;
+}
+
+.marks {
+  font-size: 11px;
+  color: var(--text-muted);
+  float: right;
+  font-weight: 400;
+}
+
+.star {
+  color: var(--text-warning);
+  font-size: 12px;
+  margin-left: 3px;
+}
+
+/* ── Code Blocks ──────────────────────────────────────────────── */
+pre {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 0.6rem 0 1rem;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 11.8px;
+  color: var(--text-primary);
+}
+
+.ic {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--text-primary);
+}
+
+/* ── Callouts & Badges ────────────────────────────────────────── */
+.tip {
+  background: var(--bg-success);
+  border: 0.5px solid var(--border-success);
+  border-radius: var(--radius);
+  padding: 9px 13px;
+  margin: 0.6rem 0;
+  font-size: 12.5px;
+  color: var(--text-success);
+}
+
+.info {
+  background: var(--bg-accent);
+  border: 0.5px solid var(--border-accent);
+  border-radius: var(--radius);
+  padding: 9px 13px;
+  margin: 0.6rem 0;
+  font-size: 12.5px;
+  color: var(--text-accent);
+}
+
+.warn {
+  background: var(--bg-warning);
+  border: 0.5px solid var(--border-warning);
+  border-radius: var(--radius);
+  padding: 9px 13px;
+  margin: 0.6rem 0;
+  font-size: 12.5px;
+  color: var(--text-warning);
+}
+
+.exam {
+  background: var(--bg-danger);
+  border: 0.5px solid var(--border-danger);
+  border-radius: var(--radius);
+  padding: 9px 13px;
+  margin: 0.6rem 0;
+  font-size: 12.5px;
+  color: var(--text-danger);
+}
+
+.qbadge,
+.qb,
+.qnum {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  background: var(--bg-danger);
+  color: var(--text-danger);
+  border: 0.5px solid var(--border-danger);
+}
+
+.nbadge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-right: 5px;
+  background: var(--bg-success);
+  color: var(--text-success);
+  border: 0.5px solid var(--border-success);
+}
+
+/* ── Tables ───────────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 0.7rem 0 1rem;
+}
+
+th {
+  text-align: left;
+  padding: 6px 10px;
+  background: var(--surface-1);
+  font-weight: 500;
+  border-bottom: 0.5px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+td {
+  padding: 6px 10px;
+  border-bottom: 0.5px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+/* ── Grids, Comparison Boxes & Flow Diagrams ──────────────────── */
+.vs,
+.grid2,
+.cheat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0.7rem 0;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0.7rem 0;
+}
+
+.box,
+.grid2 .card {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+
+.box h4,
+.grid2 .card h4 {
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.box p,
+.box li,
+.grid2 .card p {
+  font-size: 12px;
+}
+
+.cheat-box {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+}
+
+.cheat-box h4 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.cheat-box p,
+.cheat-box li {
+  font-size: 11.5px;
+}
+
+.flow {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.7rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.flow-step {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-arrow {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-left: 6px;
+}

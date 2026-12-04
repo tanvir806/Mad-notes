@@ -4,141 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Git + JS + TypeScript — Exam Notes</title>
-<style>
-:root {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-  --radius: 8px;
-  --bg: #0f1117;
-  --surface-0: #0f1117;
-  --surface-1: #161b22;
-  --surface-2: #1e2631;
-  --surface-3: #252d3a;
-  --border: rgba(255,255,255,0.08);
-  --border-strong: rgba(255,255,255,0.14);
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted: #6e7681;
-  --bg-accent: rgba(56,139,253,0.10);
-  --border-accent: rgba(56,139,253,0.30);
-  --text-accent: #79c0ff;
-  --bg-success: rgba(46,160,67,0.10);
-  --border-success: rgba(46,160,67,0.30);
-  --text-success: #7ee787;
-  --bg-warning: rgba(187,128,9,0.10);
-  --border-warning: rgba(187,128,9,0.30);
-  --text-warning: #e3b341;
-  --bg-danger: rgba(248,81,73,0.12);
-  --border-danger: rgba(248,81,73,0.30);
-  --text-danger: #ff7b72;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; }
-body { padding: 1rem 1.25rem 3rem; max-width: 900px; margin: 0 auto; }
-
-/* home link */
-.home-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; color: var(--text-muted); text-decoration: none;
-  margin-bottom: 1.1rem; padding: 4px 10px;
-  border: 0.5px solid var(--border); border-radius: var(--radius);
-  background: var(--surface-1); transition: color 0.15s, border-color 0.15s;
-}
-.home-link:hover { color: var(--text-accent); border-color: var(--border-accent); }
-
-/* tabs */
-.tabs {
-  display: flex; flex-wrap: wrap; gap: 6px;
-  margin-bottom: 1.25rem; position: sticky; top: 0;
-  background: var(--surface-0); padding: 0.5rem 0;
-  z-index: 10; border-bottom: 0.5px solid var(--border);
-}
-.tab {
-  padding: 6px 14px; border: 0.5px solid var(--border-strong);
-  border-radius: var(--radius); cursor: pointer; font-size: 12.5px;
-  color: var(--text-secondary); background: var(--surface-1);
-  transition: background 0.15s, color 0.15s;
-}
-.tab:hover { background: var(--surface-2); color: var(--text-primary); }
-.tab.active { background: var(--bg-accent); color: var(--text-accent); border-color: var(--border-accent); }
-.panel { display: none; }
-.panel.active { display: block; padding-top: 0.75rem; }
-
-/* typography */
-h2 { font-size: 17px; font-weight: 600; margin: 0 0 0.9rem; color: var(--text-primary); }
-h3 { font-size: 13.5px; font-weight: 500; margin: 1.1rem 0 0.35rem; color: var(--text-primary); }
-p, li { font-size: 13px; line-height: 1.75; color: var(--text-secondary); }
-ul, ol { padding-left: 1.2rem; margin-bottom: 0.6rem; }
-li { margin-bottom: 2px; }
-strong { color: var(--text-primary); font-weight: 500; }
-.sec { margin-bottom: 1.4rem; }
-
-/* code */
-pre {
-  background: var(--surface-1); border: 0.5px solid var(--border);
-  border-radius: var(--radius); padding: 12px 14px;
-  overflow-x: auto; margin: 0.6rem 0 1rem;
-}
-code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-primary); }
-.ic {
-  font-family: var(--font-mono); font-size: 11.5px;
-  background: var(--surface-1); border: 0.5px solid var(--border);
-  border-radius: 4px; padding: 1px 5px; color: var(--text-primary);
-}
-
-/* callouts */
-.tip  { background: var(--bg-success); border: 0.5px solid var(--border-success); border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-success); }
-.info { background: var(--bg-accent);  border: 0.5px solid var(--border-accent);  border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-accent); }
-.warn { background: var(--bg-warning); border: 0.5px solid var(--border-warning); border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-warning); }
-.exam { background: var(--bg-danger);  border: 0.5px solid var(--border-danger);  border-radius: var(--radius); padding: 9px 13px; margin: 0.6rem 0; font-size: 12.5px; color: var(--text-danger); }
-
-/* badges */
-.qb {
-  display: inline-block; font-size: 10px; font-weight: 600;
-  padding: 2px 8px; border-radius: 10px; margin-right: 6px; margin-bottom: 6px;
-  background: var(--bg-danger); color: var(--text-danger); border: 0.5px solid var(--border-danger);
-}
-.star { color: var(--text-warning); font-size: 12px; margin-left: 3px; }
-
-/* tables */
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 0.7rem 0 1rem; }
-th { text-align: left; padding: 6px 10px; background: var(--surface-1); font-weight: 500; border-bottom: 0.5px solid var(--border-strong); color: var(--text-primary); }
-td { padding: 6px 10px; border-bottom: 0.5px solid var(--border); color: var(--text-secondary); vertical-align: top; }
-
-/* two-col grid */
-.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0.7rem 0; }
-.box { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 12px; padding: 0.75rem 0.9rem; }
-.box h4 { font-size: 12.5px; font-weight: 500; margin-bottom: 5px; color: var(--text-primary); }
-.box p, .box li { font-size: 12px; }
-
-/* flow diagram */
-.flow {
-  background: var(--surface-1); border: 0.5px solid var(--border);
-  border-radius: var(--radius); padding: 1rem 1.2rem; margin: 0.7rem 0;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-}
-.flow-step {
-  font-size: 12.5px; color: var(--text-primary); font-family: var(--font-mono);
-  display: flex; align-items: center; gap: 8px;
-}
-.flow-arrow { color: var(--text-muted); font-size: 11px; margin-left: 6px; }
-
-/* cheatsheet grid */
-.cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0.7rem 0; }
-.cheat-box { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.9rem; }
-.cheat-box h4 { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-.cheat-box p, .cheat-box li { font-size: 11.5px; }
-</style>
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
 <a class="home-link" href="index.html">← Home</a>
 
 <div class="tabs">
-  <button class="tab active" onclick="show('git')">Ch.1 — Git &amp; GitHub</button>
-  <button class="tab" onclick="show('js')">Ch.2 — JavaScript</button>
-  <button class="tab" onclick="show('ts')">Ch.3 — TypeScript</button>
-  <button class="tab" onclick="show('cheat')">⚡ Cheatsheet</button>
+  <button class="tab active" onclick="show('git', this)">Ch.1 — Git &amp; GitHub</button>
+  <button class="tab" onclick="show('js', this)">Ch.2 — JavaScript</button>
+  <button class="tab" onclick="show('ts', this)">Ch.3 — TypeScript</button>
+  <button class="tab" onclick="show('cheat', this)">⚡ Cheatsheet</button>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════ GIT ══ -->
@@ -833,13 +709,6 @@ let d = Day.Mon; // 1</code></pre>
 
 </div>
 
-<script>
-function show(id) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  event.target.classList.add('active');
-}
-</script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
