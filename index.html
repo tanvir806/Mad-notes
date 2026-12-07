@@ -14,10 +14,42 @@
   <p>All study notes in one place — click any card to open.</p>
 </div>
 
+<div class="controls-bar">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path>
+    </svg>
+    <input
+      type="text"
+      id="noteSearch"
+      class="search-input"
+      placeholder="Search topics, hooks, decorators, exam Qs..."
+      aria-label="Search study notes"
+      autocomplete="off"
+    >
+    <kbd class="search-kbd" id="searchKbd">/</kbd>
+    <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+  </div>
+
+  <div class="filter-pills" role="group" aria-label="Filter notes by category">
+    <button type="button" class="filter-pill active" data-filter="all">All</button>
+    <button type="button" class="filter-pill" data-filter="fundamentals">Git &amp; JS/TS</button>
+    <button type="button" class="filter-pill" data-filter="react-native">React Native</button>
+    <button type="button" class="filter-pill" data-filter="nestjs">NestJS</button>
+    <button type="button" class="filter-pill" data-filter="exam">Exam Solutions</button>
+  </div>
+
+  <div class="results-meta">
+    <span id="resultsCount">Showing 5 of 5 study notes</span>
+    <button type="button" class="reset-link" id="resetFilters" hidden>Reset filters</button>
+  </div>
+</div>
+
+<section class="note-section">
 <p class="section-label">📖 Language Fundamentals</p>
 <div class="cards">
 
-  <a class="card" href="git_js_ts_notes.html">
+  <a class="card" href="git_js_ts_notes.html" data-categories="fundamentals">
     <div class="card-top">
       <span class="card-title">Git + JavaScript + TypeScript <span class="badge badge-yellow">Ch. 1–3</span></span>
       <span class="card-arrow">→</span>
@@ -37,11 +69,13 @@
   </a>
 
 </div>
+</section>
 
+<section class="note-section">
 <p class="section-label">📱 React Native / Frontend</p>
 <div class="cards">
 
-  <a class="card" href="cse4181_exam_notes.html">
+  <a class="card" href="cse4181_exam_notes.html" data-categories="react-native nestjs fundamentals exam">
     <div class="card-top">
       <span class="card-title">CSE 4181 — Exam Notes <span class="badge badge-yellow">Summer 2025</span></span>
       <span class="card-arrow">→</span>
@@ -56,7 +90,7 @@
     </div>
   </a>
 
-  <a class="card" href="react_native_qna_notes.html">
+  <a class="card" href="react_native_qna_notes.html" data-categories="react-native">
     <div class="card-top">
       <span class="card-title">React Native — Q&amp;A Notes <span class="badge badge-green">12 Questions</span></span>
       <span class="card-arrow">→</span>
@@ -73,11 +107,13 @@
   </a>
 
 </div>
+</section>
 
+<section class="note-section">
 <p class="section-label">🔧 Backend / NestJS</p>
 <div class="cards">
 
-  <a class="card" href="nestjs_notes.html">
+  <a class="card" href="nestjs_notes.html" data-categories="nestjs">
     <div class="card-top">
       <span class="card-title">NestJS — Study Notes <span class="badge badge-blue">Full Coverage</span></span>
       <span class="card-arrow">→</span>
@@ -95,11 +131,13 @@
   </a>
 
 </div>
+</section>
 
+<section class="note-section">
 <p class="section-label">📝 Solved Exam Papers</p>
 <div class="cards">
 
-  <a class="card" href="full_exam_solutions.html">
+  <a class="card" href="full_exam_solutions.html" data-categories="exam react-native nestjs">
     <div class="card-top">
       <span class="card-title">Full Exam Solutions <span class="badge badge-red">10 marks each</span></span>
       <span class="card-arrow">→</span>
@@ -115,6 +153,13 @@
   </a>
 
 </div>
+</section>
+
+<div class="empty-state" id="emptyState" hidden>
+  <p class="empty-title">No matching study notes found</p>
+  <p class="empty-desc">Try a different keyword or reset the category filter.</p>
+  <button type="button" class="empty-reset-btn" id="emptyResetBtn">Reset filters</button>
+</div>
 
 <hr>
 
@@ -127,5 +172,6 @@
   </div>
 </div>
 
+<script src="assets/js/main.js"></script>
 </body>
 </html>
