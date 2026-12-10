@@ -13,6 +13,7 @@ A lightweight, offline-first, dark-themed study notes portal built for **CSE 418
 
 - **Real-time Search & Category Filtering:** Instantly filter study cards on the home page by keyword or category pills (`Git & JS/TS`, `React Native`, `NestJS`, `Exam Solutions`) with `/` keyboard shortcut support.
 - **In-Page Quick Filter:** Search inside any note page to filter matching sections and view live match-count badges across tabs.
+- **Enhanced Code Blocks:** Auto-detected language headers (`TypeScript`, `JSX / React`, `JavaScript`, `Terminal`, `HTML`), lightweight syntax highlighting, custom scrollbars, and one-click **Copy Code** button with `Copied!` feedback.
 - **Interactive Tabbed Layout:** Sticky tab navigation with zero page reloads.
 - **Offline-First & Zero Dependencies:** Pure HTML, CSS, and vanilla JavaScript — opens directly in any browser.
 
