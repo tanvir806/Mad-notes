@@ -37,6 +37,13 @@
   --bg-danger: rgba(248, 81, 73, 0.12);
   --border-danger: rgba(248, 81, 73, 0.30);
   --text-danger: #ff7b72;
+
+  /* Syntax highlighting tokens */
+  --tok-comment: #8b949e;
+  --tok-string: #a5d6ff;
+  --tok-keyword: #ff7b72;
+  --tok-decorator: #d2a8ff;
+  --tok-number: #79c0ff;
 }
 
 /* ── Reset & Base ─────────────────────────────────────────────── */
@@ -795,3 +802,88 @@ td {
   color: var(--text-muted);
   margin: 0.75rem 0;
 }
+
+/* ── Code Block Toolbar, Copy Button & Syntax UX ──────────────── */
+.code-block {
+  margin: 0.65rem 0 1rem;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.code-block pre {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 14px;
+  line-height: 1.55;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.code-block pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.code-block pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-block pre::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px 5px 12px;
+  background: var(--surface-2);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.code-lang {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  border: 0.5px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.copy-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-3);
+  border-color: var(--border-accent);
+}
+
+.copy-btn.copied {
+  color: var(--text-success);
+  background: var(--bg-success);
+  border-color: var(--border-success);
+}
+
+.tok-comment   { color: var(--tok-comment); font-style: italic; }
+.tok-string    { color: var(--tok-string); }
+.tok-keyword   { color: var(--tok-keyword); }
+.tok-decorator { color: var(--tok-decorator); }
+.tok-number    { color: var(--tok-number); }

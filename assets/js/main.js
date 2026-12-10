@@ -264,7 +264,208 @@ function initNotePageSearch() {
   });
 }
 
+/**
+ * Escape HTML special characters before injecting highlighted markup.
+ *
+ * @param {string} str
+ * @returns {string}
+ */
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/**
+ * Detect a readable language label from raw code text.
+ *
+ * @param {string} code
+ * @returns {string}
+ */
+function detectCodeLanguage(code) {
+  const trimmed = code.trim();
+  if (/[↓↑├└─┌┐]/.test(trimmed)) return 'Diagram';
+  if (/^(git|npm|npx|nest|cd|mkdir|curl)\s/m.test(trimmed)) return 'Terminal';
+  if (/@(Controller|Injectable|Module|Get|Post|Put|Patch|Delete|Param|Body|Query|UseGuards|UsePipes)\b|\b(interface|enum|readonly)\b|:\s*(string|number|boolean|void)\b/.test(trimmed)) {
+    return 'TypeScript';
+  }
+  if (/<(View|Text|FlatList|TouchableOpacity|TextInput|Image|ScrollView|React\.Fragment|UserCard|NewsCard)\b|\b(useState|useEffect|useLayoutEffect|React\.createElement)\b/.test(trimmed)) {
+    return 'JSX / React';
+  }
+  if (/<(button|div|html|head|body|script|input|form|h1|p|a|table)\b/i.test(trimmed)) return 'HTML';
+  if (/\b(SELECT|INSERT INTO|CREATE TABLE|UPDATE|DELETE FROM)\b/i.test(trimmed)) return 'SQL';
+  if (/\b(const|let|var|function|return|async|await|fetch|console\.log)\b|=>/.test(trimmed)) return 'JavaScript';
+  return 'Code';
+}
+
+/**
+ * Lightweight single-pass syntax highlighter for JS/TS/JSX/Terminal snippets.
+ * Safely escapes HTML so JSX/markup tags are never corrupted.
+ *
+ * @param {string} code
+ * @param {string} lang
+ * @returns {string}
+ */
+function highlightCode(code, lang) {
+  if (lang === 'Diagram' || lang === 'HTML' || lang === 'Code') {
+    return escapeHtml(code);
+  }
+
+  if (lang === 'Terminal') {
+    return code
+      .split('\n')
+      .map((line) => {
+        const hashIdx = line.indexOf('#');
+        if (hashIdx !== -1 && (hashIdx === 0 || /\s/.test(line[hashIdx - 1]))) {
+          const cmd = escapeHtml(line.slice(0, hashIdx));
+          const comment = escapeHtml(line.slice(hashIdx));
+          return `${cmd}<span class="tok-comment">${comment}</span>`;
+        }
+        return escapeHtml(line);
+      })
+      .join('\n');
+  }
+
+  const tokenRegex =
+    /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|(@[A-Za-z_]\w*)|\b(import|export|from|default|const|let|var|function|return|async|await|class|extends|implements|interface|enum|type|new|if|else|for|while|try|catch|throw|public|private|protected|readonly|this|true|false|null|undefined)\b|\b(\d+(?:\.\d+)?)\b/g;
+
+  let result = '';
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(code)) !== null) {
+    if (match.index > lastIndex) {
+      result += escapeHtml(code.slice(lastIndex, match.index));
+    }
+
+    const [full, comment, str, decorator, keyword, num] = match;
+    const escaped = escapeHtml(full);
+
+    if (comment) {
+      result += `<span class="tok-comment">${escaped}</span>`;
+    } else if (str) {
+      result += `<span class="tok-string">${escaped}</span>`;
+    } else if (decorator) {
+      result += `<span class="tok-decorator">${escaped}</span>`;
+    } else if (keyword) {
+      result += `<span class="tok-keyword">${escaped}</span>`;
+    } else if (num) {
+      result += `<span class="tok-number">${escaped}</span>`;
+    } else {
+      result += escaped;
+    }
+
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < code.length) {
+    result += escapeHtml(code.slice(lastIndex));
+  }
+
+  return result;
+}
+
+/**
+ * Copy text to clipboard with fallback for local file:// URLs.
+ *
+ * @param {string} text
+ * @returns {Promise<boolean>}
+ */
+async function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // Fall back to execCommand below
+    }
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (_) {
+    ok = false;
+  }
+  document.body.removeChild(textarea);
+  return ok;
+}
+
+/**
+ * Enhance all <pre><code> blocks with a language header bar,
+ * one-click Copy button, and lightweight syntax highlighting.
+ */
+function initCodeBlocks() {
+  const preBlocks = Array.from(document.querySelectorAll('pre'));
+  if (preBlocks.length === 0) return;
+
+  const copyIconSvg =
+    '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg>';
+  const checkIconSvg =
+    '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>';
+
+  preBlocks.forEach((pre) => {
+    const codeEl = pre.querySelector('code');
+    if (!codeEl || pre.closest('.code-block')) return;
+
+    const rawCode = codeEl.textContent || '';
+    const lang = detectCodeLanguage(rawCode);
+
+    // Apply lightweight syntax highlighting
+    codeEl.innerHTML = highlightCode(rawCode, lang);
+
+    // Build wrapper & toolbar
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'code-toolbar';
+
+    const langLabel = document.createElement('span');
+    langLabel.className = 'code-lang';
+    langLabel.textContent = lang;
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-btn';
+    copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+    copyBtn.innerHTML = `${copyIconSvg}<span>Copy</span>`;
+
+    let resetTimer = null;
+    copyBtn.addEventListener('click', async () => {
+      const success = await copyToClipboard(rawCode);
+      if (!success) return;
+
+      copyBtn.classList.add('copied');
+      copyBtn.innerHTML = `${checkIconSvg}<span>Copied!</span>`;
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        copyBtn.innerHTML = `${copyIconSvg}<span>Copy</span>`;
+      }, 1800);
+    });
+
+    toolbar.appendChild(langLabel);
+    toolbar.appendChild(copyBtn);
+
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(toolbar);
+    wrapper.appendChild(pre);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHomeSearch();
   initNotePageSearch();
+  initCodeBlocks();
 });
