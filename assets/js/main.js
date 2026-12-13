@@ -150,11 +150,15 @@ function initNotePageSearch() {
   const tabsContainer = document.querySelector('.tabs');
   if (!homeLink || !tabsContainer) return;
 
-  // Build topbar wrapper with Back to Home + In-page Search
+  // Build topbar wrapper with Back to Home + Right-side actions (In-page Search & Theme Toggle)
   const topbar = document.createElement('div');
   topbar.className = 'note-topbar';
   homeLink.parentNode.insertBefore(topbar, homeLink);
   topbar.appendChild(homeLink);
+
+  const actions = document.createElement('div');
+  actions.className = 'topbar-actions';
+  topbar.appendChild(actions);
 
   const searchBox = document.createElement('div');
   searchBox.className = 'page-search-box';
@@ -171,7 +175,7 @@ function initNotePageSearch() {
     >
     <button type="button" class="search-clear" aria-label="Clear filter" hidden>×</button>
   `;
-  topbar.appendChild(searchBox);
+  actions.appendChild(searchBox);
 
   const input = searchBox.querySelector('.page-search-input');
   const clearBtn = searchBox.querySelector('.search-clear');
@@ -464,8 +468,114 @@ function initCodeBlocks() {
   });
 }
 
+const THEME_STORAGE_KEY = 'mad-notes-theme';
+
+/**
+ * Resolve the user's preferred theme from localStorage or system preference.
+ *
+ * @returns {'dark' | 'light'}
+ */
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch (_) {
+    // Ignore storage errors in restricted contexts
+  }
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+    ? 'light'
+    : 'dark';
+}
+
+/**
+ * Apply theme to the document root and persist selection.
+ *
+ * @param {'dark' | 'light'} theme
+ * @param {boolean} [persist=false]
+ */
+function applyTheme(theme, persist = false) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+}
+
+// Apply saved theme immediately on script load
+applyTheme(getSavedTheme());
+
+/**
+ * Inject a persistent Light / Dark theme toggle button on both Home and Note pages.
+ */
+function initThemeToggle() {
+  const sunSvg =
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg>';
+  const moonSvg =
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg>';
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-toggle';
+
+  function renderButtonState(theme) {
+    const isLight = theme === 'light';
+    btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.innerHTML = isLight
+      ? `${moonSvg}<span class="theme-label">Dark</span>`
+      : `${sunSvg}<span class="theme-label">Light</span>`;
+  }
+
+  renderButtonState(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next, true);
+    renderButtonState(next);
+  });
+
+  // Mount in note page topbar or home page header
+  const topbarActions = document.querySelector('.topbar-actions');
+  if (topbarActions) {
+    topbarActions.appendChild(btn);
+    return;
+  }
+
+  const header = document.querySelector('.home-page .header');
+  if (header) {
+    const row = document.createElement('div');
+    row.className = 'header-row';
+    const textWrap = document.createElement('div');
+    while (header.firstChild) {
+      textWrap.appendChild(header.firstChild);
+    }
+    row.appendChild(textWrap);
+    row.appendChild(btn);
+    header.appendChild(row);
+  }
+}
+
+/**
+ * Wrap tables in horizontally scrollable containers for mobile screens.
+ */
+function initResponsiveTables() {
+  document.querySelectorAll('table').forEach((table) => {
+    if (table.closest('.table-wrap')) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-wrap';
+    table.parentNode.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHomeSearch();
   initNotePageSearch();
+  initThemeToggle();
   initCodeBlocks();
+  initResponsiveTables();
 });
