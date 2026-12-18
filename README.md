@@ -16,6 +16,7 @@ A lightweight, offline-first, dark-themed study notes portal built for **CSE 418
 - **Enhanced Code Blocks:** Auto-detected language headers (`TypeScript`, `JSX / React`, `JavaScript`, `Terminal`, `HTML`), lightweight syntax highlighting, custom scrollbars, and one-click **Copy Code** button with `Copied!` feedback.
 - **Persistent Light / Dark Theme:** Switch seamlessly between Dark and Light modes across all pages (saved automatically in `localStorage` with system preference fallback).
 - **Mobile & Tablet Friendly:** Responsive grids, horizontally scrollable tab bars and comparison tables, and touch-friendly controls.
+- **Study Progress Tracker:** "Mark as revised" button on every tab, ✓ marks on revised tabs, per-page progress strip, and per-card + overall progress bars on the home page (saved in `localStorage`, with a reset option).
 - **Interactive Tabbed Layout:** Sticky tab navigation with zero page reloads.
 - **Offline-First & Zero Dependencies:** Pure HTML, CSS, and vanilla JavaScript — opens directly in any browser.
 
