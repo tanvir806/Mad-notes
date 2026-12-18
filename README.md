@@ -17,6 +17,7 @@ A lightweight, offline-first, dark-themed study notes portal built for **CSE 418
 - **Persistent Light / Dark Theme:** Switch seamlessly between Dark and Light modes across all pages (saved automatically in `localStorage` with system preference fallback).
 - **Mobile & Tablet Friendly:** Responsive grids, horizontally scrollable tab bars and comparison tables, and touch-friendly controls.
 - **Study Progress Tracker:** "Mark as revised" button on every tab, ✓ marks on revised tabs, per-page progress strip, and per-card + overall progress bars on the home page (saved in `localStorage`, with a reset option).
+- **Interactive Quiz & Flashcards:** 20 topic-filtered MCQ exam questions (instant explanations, score summary, missed-question review, retry-wrong mode, persistent best score) and 16 3D flip flashcards with keyboard navigation (`Space`, `←`/`→`).
 - **Interactive Tabbed Layout:** Sticky tab navigation with zero page reloads.
 - **Offline-First & Zero Dependencies:** Pure HTML, CSS, and vanilla JavaScript — opens directly in any browser.
 
@@ -32,6 +33,7 @@ A lightweight, offline-first, dark-themed study notes portal built for **CSE 418
 | [`react_native_qna_notes.html`](react_native_qna_notes.html) | React Native Deep-Dive Q&A (12 Questions) | Virtual DOM, JSX & Babel, Functional vs Class components, Props, State, Fragments, Hooks |
 | [`nestjs_notes.html`](nestjs_notes.html) | NestJS Backend Study Guide | CLI setup, Modules, Controllers, Services, Decorators, 9 Built-in Pipes, Guards, DI & Async |
 | [`full_exam_solutions.html`](full_exam_solutions.html) | Complete Solved Exam Paper (3 × 10 Marks) | Reminder App (`FlatList`), E-Commerce Loyalty Backend (`POST /orders`), Register Screen & HTTP methods |
+| [`quiz.html`](quiz.html) | Interactive Quiz & Flashcards | 20 MCQ questions & 16 flip flashcards across Git, JS/TS, React Native, and NestJS |
 
 ---
 
@@ -45,11 +47,13 @@ Mad-notes/
 ├── react_native_qna_notes.html   # React Native 12 Q&A notes
 ├── nestjs_notes.html             # Full NestJS study guide
 ├── full_exam_solutions.html      # Full solved exam paper
+├── quiz.html                     # Interactive MCQ quiz & flashcards
 ├── assets/
 │   ├── css/
-│   │   └── styles.css            # Shared design tokens & dark theme styles
+│   │   └── styles.css            # Shared design tokens & dark/light theme styles
 │   └── js/
-│       └── main.js               # Interactive tab switching logic
+│       ├── main.js               # Tabs, search, theme toggle, code UX & progress tracker
+│       └── quiz.js               # MCQ quiz & flashcards engine
 ├── .gitignore
 └── README.md
 ```
