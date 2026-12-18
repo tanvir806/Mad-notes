@@ -633,11 +633,12 @@ function initHomeProgress() {
   const cardBars = cards.map((card) => {
     const page = (card.getAttribute('href') || '').split('/').pop();
     const total = PAGE_TOTALS[page] || 0;
+    const isQuiz = page === 'quiz.html';
     const box = document.createElement('div');
     box.className = 'card-progress';
     box.innerHTML = '<div class="progress-track"><div class="progress-fill"></div></div><span class="card-progress-label"></span>';
     card.appendChild(box);
-    return { page, total, fill: box.querySelector('.progress-fill'), label: box.querySelector('.card-progress-label') };
+    return { page, total, isQuiz, fill: box.querySelector('.progress-fill'), label: box.querySelector('.card-progress-label') };
   });
 
   function render() {
@@ -645,6 +646,18 @@ function initHomeProgress() {
     let done = 0;
     let total = 0;
     cardBars.forEach((c) => {
+      if (c.isQuiz) {
+        let best = null;
+        try {
+          const raw = localStorage.getItem('mad-notes-quiz-best');
+          if (raw !== null && Number.isFinite(Number(raw))) best = Number(raw);
+        } catch (_) {
+          // Ignore storage errors
+        }
+        updateFill(c.fill, best !== null ? best : 0, 100);
+        c.label.setAttribute('data-label', best !== null ? `Best quiz score: ${best}%` : 'Not attempted yet');
+        return;
+      }
       const d = Math.min((data[c.page] || []).length, c.total);
       done += d;
       total += c.total;

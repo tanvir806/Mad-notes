@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Tanvir Ahmad (ID: 0112230702)">
+<title>CSE 4181 — Interactive Quiz &amp; Flashcards</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="quiz-page">
+
+<div class="note-topbar">
+  <a class="home-link" href="index.html">← Home</a>
+  <div class="topbar-actions"></div>
+</div>
+
+<div class="wrap">
+  <div class="quiz-header">
+    <div>
+      <h2>🎯 Interactive Practice <span class="badge badge-green">CSE 4181</span></h2>
+      <p class="quiz-subtitle">Test your exam readiness across Git, JavaScript, TypeScript, React Native, and NestJS.</p>
+    </div>
+    <div class="best-score-chip" id="bestScoreChip">Best score: —</div>
+  </div>
+
+  <!-- Mode switcher -->
+  <div class="quiz-mode-tabs" role="tablist" aria-label="Practice mode">
+    <button type="button" class="quiz-mode-btn active" data-mode="mcq" role="tab" aria-selected="true">📝 MCQ Quiz</button>
+    <button type="button" class="quiz-mode-btn" data-mode="flashcards" role="tab" aria-selected="false">🗂️ Flashcards</button>
+  </div>
+
+  <!-- Shared topic filter -->
+  <div class="filter-pills quiz-topic-pills" id="quizTopicPills" role="group" aria-label="Filter by topic">
+    <button type="button" class="filter-pill active" data-topic="all">All Topics</button>
+    <button type="button" class="filter-pill" data-topic="git">Git</button>
+    <button type="button" class="filter-pill" data-topic="js-ts">JS &amp; TS</button>
+    <button type="button" class="filter-pill" data-topic="react-native">React Native</button>
+    <button type="button" class="filter-pill" data-topic="nestjs">NestJS</button>
+  </div>
+
+  <!-- ═══ MODE 1: MCQ QUIZ ═══ -->
+  <section id="mcqMode" class="quiz-section">
+    <div class="quiz-status-bar">
+      <span id="mcqCounter">Question 1 of 20</span>
+      <span id="mcqScoreLive">Score: 0</span>
+    </div>
+    <div class="progress-track quiz-progress-track">
+      <div class="progress-fill" id="mcqProgressFill"></div>
+    </div>
+
+    <div class="quiz-card" id="mcqCard">
+      <div class="quiz-card-meta">
+        <span class="tag" id="mcqTopicTag">Topic</span>
+        <span class="quiz-hint-text">Select one option</span>
+      </div>
+      <h3 class="quiz-question" id="mcqQuestion"></h3>
+      <div class="quiz-options" id="mcqOptions"></div>
+      <div class="quiz-explanation" id="mcqExplanation" hidden></div>
+      <div class="quiz-actions">
+        <button type="button" class="quiz-btn secondary" id="mcqRestartBtn">Restart</button>
+        <button type="button" class="quiz-btn primary" id="mcqNextBtn" disabled>Next Question →</button>
+      </div>
+    </div>
+
+    <!-- Final summary screen -->
+    <div class="quiz-summary" id="mcqSummary" hidden>
+      <div class="summary-score-ring">
+        <span class="summary-pct" id="summaryPct">0%</span>
+        <span class="summary-label" id="summaryFraction">0 / 0 correct</span>
+      </div>
+      <h3 class="summary-title" id="summaryTitle">Well done!</h3>
+      <p class="summary-desc" id="summaryDesc"></p>
+      <div class="summary-actions">
+        <button type="button" class="quiz-btn primary" id="retryAllBtn">Try Again</button>
+        <button type="button" class="quiz-btn secondary" id="retryWrongBtn" hidden>Retry Wrong Only</button>
+      </div>
+      <div class="summary-review" id="summaryReview" hidden>
+        <h4>Review Missed Questions</h4>
+        <div id="summaryReviewList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MODE 2: FLASHCARDS ═══ -->
+  <section id="flashcardsMode" class="quiz-section" hidden>
+    <div class="quiz-status-bar">
+      <span id="fcCounter">Card 1 of 16</span>
+      <span id="fcKnownCount">Mastered: 0</span>
+    </div>
+    <div class="progress-track quiz-progress-track">
+      <div class="progress-fill" id="fcProgressFill"></div>
+    </div>
+
+    <div class="flashcard-stage">
+      <button type="button" class="flashcard" id="flashcardBtn" aria-label="Flip flashcard">
+        <div class="flashcard-face flashcard-front">
+          <span class="tag" id="fcTopicTag">Topic</span>
+          <span class="flashcard-side-label">Question · Click or press Space to flip</span>
+          <p class="flashcard-text" id="fcFrontText"></p>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <span class="tag" id="fcTopicTagBack">Topic</span>
+          <span class="flashcard-side-label">Answer</span>
+          <p class="flashcard-text" id="fcBackText"></p>
+        </div>
+      </button>
+    </div>
+
+    <div class="flashcard-controls">
+      <button type="button" class="quiz-btn secondary" id="fcPrevBtn">← Prev</button>
+      <button type="button" class="quiz-btn success" id="fcKnowBtn">✓ Got it</button>
+      <button type="button" class="quiz-btn secondary" id="fcShuffleBtn">Shuffle</button>
+      <button type="button" class="quiz-btn primary" id="fcNextBtn">Next →</button>
+    </div>
+  </section>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>
