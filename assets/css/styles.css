@@ -1087,3 +1087,141 @@ body {
     font-size: 12px;
   }
 }
+
+/* ── Study Progress Tracker ───────────────────────────────────── */
+.progress-track {
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--text-success);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.complete {
+  background: var(--text-accent);
+}
+
+/* Home: overall progress panel */
+.overall-progress {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.overall-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.overall-progress-top strong {
+  color: var(--text-primary);
+}
+
+.progress-reset {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.progress-reset:hover {
+  color: var(--text-danger);
+  text-decoration: underline;
+}
+
+/* Home: per-card progress */
+.card-progress {
+  margin-top: 10px;
+}
+
+.card-progress .progress-track {
+  height: 4px;
+}
+
+.card-progress-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.card-progress-label::after {
+  content: attr(data-label);
+}
+
+/* Note page: progress strip */
+.page-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.page-progress .progress-track {
+  flex: 1;
+}
+
+.page-progress-text {
+  white-space: nowrap;
+}
+
+/* Note page: revise button & tab check */
+.revise-bar {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.revise-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.revise-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-success);
+}
+
+.revise-btn.done {
+  color: var(--text-success);
+  background: var(--bg-success);
+  border-color: var(--border-success);
+}
+
+.tab.revised::before {
+  content: "✓ ";
+  color: var(--text-success);
+  font-weight: 700;
+}

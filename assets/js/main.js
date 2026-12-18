@@ -572,10 +572,173 @@ function initResponsiveTables() {
   });
 }
 
+const PROGRESS_STORAGE_KEY = 'mad-notes-progress';
+
+// Number of revisable tabs per note page
+const PAGE_TOTALS = {
+  'git_js_ts_notes.html': 4,
+  'cse4181_exam_notes.html': 4,
+  'react_native_qna_notes.html': 8,
+  'nestjs_notes.html': 9,
+  'full_exam_solutions.html': 3,
+};
+
+function loadProgress() {
+  try {
+    const data = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || '{}');
+    return data && typeof data === 'object' ? data : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveProgress(data) {
+  try {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(data));
+  } catch (_) {
+    // Ignore storage errors
+  }
+}
+
+function getPageKey() {
+  const name = decodeURIComponent(location.pathname.split('/').pop() || '');
+  return name || 'index.html';
+}
+
+function updateFill(fill, done, total) {
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  fill.style.width = `${pct}%`;
+  fill.classList.toggle('complete', total > 0 && done >= total);
+}
+
+/**
+ * Home page: overall progress panel + per-card progress bars.
+ */
+function initHomeProgress() {
+  const header = document.querySelector('.home-page .header');
+  const cards = Array.from(document.querySelectorAll('.home-page .card'));
+  if (!header || cards.length === 0) return;
+
+  const overall = document.createElement('div');
+  overall.className = 'overall-progress';
+  overall.innerHTML = `
+    <div class="overall-progress-top">
+      <span><strong id="overallPct">0%</strong> revised · <span id="overallCount">0 of 0 topics</span></span>
+      <button type="button" class="progress-reset" id="progressReset">Reset progress</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
+  `;
+  header.insertAdjacentElement('afterend', overall);
+
+  const cardBars = cards.map((card) => {
+    const page = (card.getAttribute('href') || '').split('/').pop();
+    const total = PAGE_TOTALS[page] || 0;
+    const box = document.createElement('div');
+    box.className = 'card-progress';
+    box.innerHTML = '<div class="progress-track"><div class="progress-fill"></div></div><span class="card-progress-label"></span>';
+    card.appendChild(box);
+    return { page, total, fill: box.querySelector('.progress-fill'), label: box.querySelector('.card-progress-label') };
+  });
+
+  function render() {
+    const data = loadProgress();
+    let done = 0;
+    let total = 0;
+    cardBars.forEach((c) => {
+      const d = Math.min((data[c.page] || []).length, c.total);
+      done += d;
+      total += c.total;
+      updateFill(c.fill, d, c.total);
+      c.label.setAttribute('data-label', `${d}/${c.total} tabs revised`);
+    });
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('overallPct').textContent = `${pct}%`;
+    document.getElementById('overallCount').textContent = `${done} of ${total} topics`;
+    updateFill(document.getElementById('overallFill'), done, total);
+  }
+
+  document.getElementById('progressReset').addEventListener('click', () => {
+    if (window.confirm('Reset all study progress?')) {
+      saveProgress({});
+      render();
+    }
+  });
+
+  window.addEventListener('pageshow', render);
+  window.addEventListener('storage', render);
+  render();
+}
+
+/**
+ * Note pages: "Mark as revised" button per tab, tab checkmarks, progress strip.
+ */
+function initNoteProgress() {
+  const tabsContainer = document.querySelector('.tabs');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  if (!tabsContainer || panels.length === 0) return;
+
+  const page = getPageKey();
+  const tabFor = (id) =>
+    Array.from(document.querySelectorAll('.tab')).find((t) =>
+      (t.getAttribute('onclick') || '').includes(`'${id}'`)
+    );
+
+  const strip = document.createElement('div');
+  strip.className = 'page-progress';
+  strip.innerHTML = '<span class="page-progress-text"></span><div class="progress-track"><div class="progress-fill"></div></div>';
+  tabsContainer.parentNode.insertBefore(strip, tabsContainer);
+  const stripText = strip.querySelector('.page-progress-text');
+  const stripFill = strip.querySelector('.progress-fill');
+
+  const buttons = new Map();
+
+  function isDone(id) {
+    return (loadProgress()[page] || []).includes(id);
+  }
+
+  function render() {
+    const done = panels.filter((p) => isDone(p.id)).length;
+    stripText.textContent = `Revised ${done}/${panels.length} tabs`;
+    updateFill(stripFill, done, panels.length);
+    panels.forEach((p) => {
+      const btn = buttons.get(p.id);
+      const d = isDone(p.id);
+      btn.classList.toggle('done', d);
+      btn.textContent = d ? '✓ Revised — click to undo' : 'Mark as revised';
+      const tab = tabFor(p.id);
+      if (tab) tab.classList.toggle('revised', d);
+    });
+  }
+
+  panels.forEach((panel) => {
+    const bar = document.createElement('div');
+    bar.className = 'revise-bar';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'revise-btn';
+    btn.addEventListener('click', () => {
+      const data = loadProgress();
+      const set = new Set(data[page] || []);
+      if (set.has(panel.id)) set.delete(panel.id);
+      else set.add(panel.id);
+      data[page] = Array.from(set);
+      saveProgress(data);
+      render();
+    });
+    bar.appendChild(btn);
+    panel.appendChild(bar);
+    buttons.set(panel.id, btn);
+  });
+
+  render();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHomeSearch();
   initNotePageSearch();
   initThemeToggle();
   initCodeBlocks();
   initResponsiveTables();
+  initHomeProgress();
+  initNoteProgress();
 });
