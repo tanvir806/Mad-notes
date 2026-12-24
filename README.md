@@ -18,6 +18,7 @@ A lightweight, offline-first, dark-themed study notes portal built for **CSE 418
 - **Mobile & Tablet Friendly:** Responsive grids, horizontally scrollable tab bars and comparison tables, and touch-friendly controls.
 - **Study Progress Tracker:** "Mark as revised" button on every tab, ✓ marks on revised tabs, per-page progress strip, and per-card + overall progress bars on the home page (saved in `localStorage`, with a reset option).
 - **Interactive Quiz & Flashcards:** 20 topic-filtered MCQ exam questions (instant explanations, score summary, missed-question review, retry-wrong mode, persistent best score) and 16 3D flip flashcards with keyboard navigation (`Space`, `←`/`→`).
+- **Print / Save as PDF Mode:** Dedicated `@media print` stylesheet and topbar **Print / PDF** button that exports all tabs of a note page into a clean, light-mode, page-break-safe handout.
 - **Interactive Tabbed Layout:** Sticky tab navigation with zero page reloads.
 - **Offline-First & Zero Dependencies:** Pure HTML, CSS, and vanilla JavaScript — opens directly in any browser.
 
