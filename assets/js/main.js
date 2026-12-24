@@ -746,10 +746,64 @@ function initNoteProgress() {
   render();
 }
 
+/**
+ * Add Print / Save as PDF button and print-only document/tab headings on note pages.
+ */
+function initPrintSupport() {
+  const tabsContainer = document.querySelector('.tabs');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  if (!tabsContainer || panels.length === 0) return;
+
+  const printSvg =
+    '<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 1.75C4 .784 4.784 0 5.75 0h4.5C11.216 0 12 .784 12 1.75V4h1.25C14.216 4 15 4.784 15 5.75v4.5A1.75 1.75 0 0 1 13.25 12H12v2.25A1.75 1.75 0 0 1 10.25 16h-4.5A1.75 1.75 0 0 1 4 14.25V12H2.75A1.75 1.75 0 0 1 1 10.25v-4.5C1 4.784 1.784 4 2.75 4H4Zm1.5 0V4h5V1.75a.25.25 0 0 0-.25-.25h-4.5a.25.25 0 0 0-.25.25ZM4 10.5v-1.75C4 7.784 4.784 7 5.75 7h4.5c.966 0 1.75.784 1.75 1.75v1.75h1.25a.25.25 0 0 0 .25-.25v-4.5a.25.25 0 0 0-.25-.25H2.75a.25.25 0 0 0-.25.25v4.5c0 .138.112.25.25.25Zm1.5-1.75v5.5c0 .138.112.25.25.25h4.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-4.5a.25.25 0 0 0-.25.25Z"></path></svg>';
+
+  // Mount Print / PDF button inside .topbar-actions (right before Theme Toggle)
+  const topbarActions = document.querySelector('.topbar-actions');
+  if (topbarActions) {
+    const printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.className = 'print-btn';
+    printBtn.setAttribute('aria-label', 'Print or save page as PDF');
+    printBtn.innerHTML = `${printSvg}<span class="print-label">Print / PDF</span>`;
+    printBtn.addEventListener('click', () => window.print());
+
+    const themeBtn = topbarActions.querySelector('.theme-toggle');
+    if (themeBtn) {
+      topbarActions.insertBefore(printBtn, themeBtn);
+    } else {
+      topbarActions.appendChild(printBtn);
+    }
+  }
+
+  // Inject print-only header at top of content wrapper
+  const wrap = document.querySelector('.wrap') || document.body;
+  const printHeader = document.createElement('div');
+  printHeader.className = 'print-header';
+  printHeader.innerHTML = `
+    <div class="print-header-title"></div>
+    <div class="print-header-meta">UIU · CSE 4181 (Mobile Application Development) · Tanvir Ahmad (ID: 0112230702)</div>
+  `;
+  printHeader.querySelector('.print-header-title').textContent = document.title;
+  wrap.prepend(printHeader);
+
+  // Inject print-only section heading for tabs that do not already start with <h2>
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  panels.forEach((panel) => {
+    if (panel.querySelector(':scope > h2')) return;
+    const tab = tabs.find((t) => (t.getAttribute('onclick') || '').includes(`'${panel.id}'`));
+    if (!tab) return;
+    const titleEl = document.createElement('div');
+    titleEl.className = 'print-panel-title';
+    titleEl.textContent = tab.textContent.replace(/\s*\d+$/, '').trim();
+    panel.prepend(titleEl);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHomeSearch();
   initNotePageSearch();
   initThemeToggle();
+  initPrintSupport();
   initCodeBlocks();
   initResponsiveTables();
   initHomeProgress();

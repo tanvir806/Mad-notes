@@ -1670,3 +1670,240 @@ body {
     flex: 1 1 42%;
   }
 }
+
+/* ── Print / Save as PDF Button & Print-Only Elements ─────────── */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.print-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border-color: var(--border-accent);
+}
+
+.print-btn svg {
+  flex-shrink: 0;
+}
+
+.print-header,
+.print-panel-title {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .print-btn .print-label {
+    display: none;
+  }
+
+  .print-btn {
+    padding: 6px 8px;
+  }
+}
+
+/* ── Print / Save as PDF Stylesheet ───────────────────────────── */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    --bg: #ffffff;
+    --surface-0: #ffffff;
+    --surface-1: #f8f9fa;
+    --surface-2: #f1f3f5;
+    --surface-3: #e9ecef;
+    --border: #d0d7de;
+    --border-strong: #8c959f;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #4b5563;
+    --bg-accent: #f0f6ff;
+    --border-accent: #93c5fd;
+    --text-accent: #1d4ed8;
+    --bg-success: #f0fdf4;
+    --border-success: #86efac;
+    --text-success: #15803d;
+    --bg-warning: #fffbeb;
+    --border-warning: #fcd34d;
+    --text-warning: #92400e;
+    --bg-danger: #fef2f2;
+    --border-danger: #fca5a5;
+    --text-danger: #b91c1c;
+    --tok-comment: #6b7280;
+    --tok-string: #1e40af;
+    --tok-keyword: #991b1b;
+    --tok-decorator: #6d28d9;
+    --tok-number: #1d4ed8;
+  }
+
+  html,
+  body,
+  body.home-page {
+    background: #ffffff !important;
+    color: #111827 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide interactive & non-printable UI chrome */
+  .note-topbar,
+  .home-link,
+  .tabs,
+  .page-progress,
+  .revise-bar,
+  .copy-btn,
+  .controls-bar,
+  .overall-progress,
+  .card-progress,
+  .theme-toggle,
+  .print-btn,
+  .page-search-empty,
+  .quiz-mode-tabs,
+  .quiz-topic-pills,
+  .quiz-actions,
+  .flashcard-controls {
+    display: none !important;
+  }
+
+  /* Print document header */
+  .print-header {
+    display: block !important;
+    border-bottom: 1.5px solid #111827;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .print-header-title {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+
+  .print-header-meta {
+    font-size: 9pt;
+    color: #4b5563;
+  }
+
+  /* Show all tabs sequentially so entire note exports cleanly to PDF */
+  .panel {
+    display: block !important;
+    padding-top: 0 !important;
+    margin-bottom: 18px;
+  }
+
+  .sec.search-hidden {
+    display: block !important;
+  }
+
+  .print-panel-title {
+    display: block !important;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 1px solid #d0d7de;
+    padding-bottom: 4px;
+    margin: 16px 0 10px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .panel:first-of-type .print-panel-title {
+    margin-top: 4px;
+  }
+
+  h2,
+  h3,
+  h4 {
+    color: #111827 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Prevent awkward page splits inside blocks */
+  .code-block,
+  pre,
+  .box,
+  .vs,
+  .grid2,
+  .grid3,
+  .cheat-box,
+  .tip,
+  .info,
+  .warn,
+  .exam,
+  .flow,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .code-block {
+    border: 1px solid #d0d7de !important;
+    background: #f8f9fa !important;
+  }
+
+  .code-toolbar {
+    background: #f1f3f5 !important;
+    border-bottom: 1px solid #d0d7de !important;
+    padding: 3px 10px !important;
+  }
+
+  .code-block pre,
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    font-size: 9.5pt !important;
+    padding: 8px 10px !important;
+  }
+
+  code {
+    font-size: 9.5pt !important;
+    color: #111827 !important;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+  }
+
+  table {
+    border: 1px solid #d0d7de;
+  }
+
+  th {
+    background: #f1f3f5 !important;
+    color: #111827 !important;
+  }
+
+  th,
+  td {
+    border: 0.5px solid #d0d7de;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+}
