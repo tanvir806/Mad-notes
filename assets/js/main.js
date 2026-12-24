@@ -799,6 +799,27 @@ function initPrintSupport() {
   });
 }
 
+/**
+ * Inject a consistent author footer on every note & practice page.
+ */
+function initGlobalFooter() {
+  if (document.querySelector('.footer')) return;
+
+  const footer = document.createElement('footer');
+  footer.className = 'footer site-footer';
+  footer.innerHTML = `
+    <div>Built &amp; maintained by <strong>Tanvir Ahmad</strong> · ID: 0112230702 · UIU CSE</div>
+    <div>
+      <a href="mailto:tahmad223702@bscse.uiu.ac.bd">tahmad223702@bscse.uiu.ac.bd</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/tanvir806" target="_blank" rel="noopener noreferrer">github.com/tanvir806</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/tanvir806/Mad-notes" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  `;
+  document.body.appendChild(footer);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHomeSearch();
   initNotePageSearch();
@@ -808,4 +829,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initResponsiveTables();
   initHomeProgress();
   initNoteProgress();
+  initGlobalFooter();
 });
